@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  body {
+    background: inherit !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+
+  :root {
+    /* Default primary color (violet) */
+    --primary-50: 241 238 255;
+    --primary-100: 230 225 255;
+    --primary-200: 210 203 255;
+    --primary-300: 183 172 255;
+    --primary-400: 156 140 255;
+    --primary-500: 132 112 255;
+    --primary-600: 117 95 248;
+    --primary-700: 93 71 222;
+    --primary-800: 70 52 177;
+    --primary-900: 47 34 124;
+  }
+}
+
+@layer components {
+  /* Form elements styling */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    @apply w-full rounded-md border border-gray-300 dark:border-gray-700 py-2 px-3 text-gray-900 dark:text-white bg-white dark:bg-gray-800 shadow-sm;
+  }
+
+  /* Button styling */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md border border-transparent font-medium leading-5 px-4 py-2 whitespace-nowrap transition duration-150 ease-in-out;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-5 py-3 text-lg;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-500 text-white hover:bg-indigo-600;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600;
+  }
+
+  /* Card component */
+  .card {
+    @apply bg-white dark:bg-gray-800 shadow-md rounded-lg overflow-hidden;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-200 dark:border-gray-700;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  .card-footer {
+    @apply px-6 py-4 border-t border-gray-200 dark:border-gray-700;
+  }
+}
+
+input,
+textarea,
+select {
+  border-radius: 8px !important;
+}

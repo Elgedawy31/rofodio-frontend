@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "lib": ["ES2020", "DOM"],
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "baseUrl": ".",
+    "jsx": "react-jsx", // ✅ Add this line
+    "paths": {
+      "@rofodio/store/*": ["packages/store/src/*"],
+      "@rofodio/utils/*": ["packages/utils/src/*"],
+      "@rofodio/ui/*": ["packages/ui/src/*"],
+      "@rofodio/types/*": ["packages/types/src/*"]
+    }
+  }
+}

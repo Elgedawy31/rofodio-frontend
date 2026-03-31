@@ -1,0 +1,18 @@
+{
+  "extends": "./base.json",
+  "display": "Vite React Config",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "*": ["src/*"],
+      "@tailwindConfig": ["tailwind.config.js"]
+    },
+    "plugins": [
+      {
+        "name": "typescript-plugin-css-modules"
+      }
+    ]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts", "src/types/**/*.d.ts"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

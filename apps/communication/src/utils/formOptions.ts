@@ -1,0 +1,126 @@
+export const businessTypeOptions = [
+  { value: "Co-operative", label: "Co-operative" },
+  { value: "Corporation", label: "Corporation" },
+  {
+    value: "Limited Liability Corporation",
+    label: "Limited Liability Corporation",
+  },
+  { value: "Non-profit Corporation", label: "Non-profit Corporation" },
+  { value: "Partnership", label: "Partnership" },
+];
+
+export const businessIdentityOptions = [
+  { value: "direct_customer", label: "Direct Customer" },
+  { value: "isv_reseller_or_partner", label: "ISV Reseller or Partner" },
+  { value: "unknown", label: "Unknown" },
+];
+
+export const businessIndustryOptions = [
+  { value: "", label: "Select Industry" },
+  { value: "AGRICULTURE", label: "Agriculture" },
+  { value: "AUTOMOTIVE", label: "Automotive" },
+  { value: "BANKING", label: "Banking" },
+  { value: "CONSTRUCTION", label: "Construction" },
+  { value: "CONSUMER", label: "Consumer" },
+  { value: "EDUCATION", label: "Education" },
+  { value: "ELECTRONICS", label: "Electronics" },
+  { value: "ENGINEERING", label: "Engineering" },
+  { value: "ENERGY", label: "Energy" },
+  { value: "FAST_MOVING_CONSUMER_GOODS", label: "Fast Moving Consumer Goods" },
+  { value: "FINANCIAL", label: "Financial" },
+  { value: "FINTECH", label: "Fintech" },
+  { value: "FOOD_AND_BEVERAGE", label: "Food and Beverage" },
+  { value: "GOVERNMENT", label: "Government" },
+  { value: "HEALTHCARE", label: "Healthcare" },
+  { value: "HOSPITALITY", label: "Hospitality" },
+  { value: "INSURANCE", label: "Insurance" },
+  { value: "JEWELRY", label: "Jewelry" },
+  { value: "LEGAL", label: "Legal" },
+  { value: "MANUFACTURING", label: "Manufacturing" },
+  { value: "MEDIA", label: "Media" },
+  { value: "NOT_FOR_PROFIT", label: "Not for Profit" },
+  { value: "OIL_AND_GAS", label: "Oil and Gas" },
+  { value: "ONLINE", label: "Online" },
+  { value: "PROFESSIONAL_SERVICES", label: "Professional Services" },
+  { value: "RAW_MATERIALS", label: "Raw Materials" },
+  { value: "REAL_ESTATE", label: "Real Estate" },
+  { value: "RELIGION", label: "Religion" },
+  { value: "RETAIL", label: "Retail" },
+  { value: "TECHNOLOGY", label: "Technology" },
+  { value: "TELECOMMUNICATIONS", label: "Telecommunications" },
+  { value: "TRANSPORTATION", label: "Transportation" },
+  { value: "TRAVEL", label: "Travel" },
+];
+
+export const businessRegionsOptions = [
+  { value: "", label: "Select Region" },
+  { value: "AFRICA", label: "Africa" },
+  { value: "ASIA", label: "Asia" },
+  { value: "EUROPE", label: "Europe" },
+  { value: "LATIN_AMERICA", label: "Latin America" },
+  { value: "USA_AND_CANADA", label: "USA and Canada" },
+];
+
+export const businessRegistrationIdentifierOptions = [
+  { value: "", label: "Select Identifier" },
+  { value: "EIN", label: "EIN" },
+  { value: "DUNS", label: "DUNS" },
+  { value: "CBN", label: "CBN" },
+  { value: "CN", label: "CN" },
+  { value: "ACN", label: "ACN" },
+  { value: "CIN", label: "CIN" },
+  { value: "VAT", label: "VAT" },
+  { value: "VATRN", label: "VATRN" },
+  { value: "RN", label: "RN" },
+  { value: "Other", label: "Other" },
+];
+
+export const jobPositionOptions = [
+  { value: "", label: "Select Position" },
+  { value: "Director", label: "Director" },
+  { value: "GM", label: "GM" },
+  { value: "VP", label: "VP" },
+  { value: "CEO", label: "CEO" },
+  { value: "CFO", label: "CFO" },
+  { value: "General Counsel", label: "General Counsel" },
+  { value: "Other", label: "Other" },
+];
+
+export const companyTypeOptions = [
+  { value: "", label: "Select Company Type" },
+  { value: "government", label: "Government" },
+  { value: "non-profit", label: "Non-profit" },
+  { value: "private", label: "Private" },
+  { value: "public", label: "Public" },
+];
+
+export const stockExchangeOptions = [
+  { value: "", label: "Select Stock Exchange" },
+  { value: "AMEX", label: "AMEX" },
+  { value: "AMX", label: "AMX" },
+  { value: "ASX", label: "ASX" },
+  { value: "B3", label: "B3" },
+  { value: "BME", label: "BME" },
+  { value: "BSE", label: "BSE" },
+  { value: "FRA", label: "FRA" },
+  { value: "ICEX", label: "ICEX" },
+  { value: "JPX", label: "JPX" },
+  { value: "JSE", label: "JSE" },
+  { value: "KRX", label: "KRX" },
+  { value: "LON", label: "LON" },
+  { value: "NASDAQ", label: "NASDAQ" },
+  { value: "NONE", label: "NONE" },
+  { value: "NYSE", label: "NYSE" },
+  { value: "NSE", label: "NSE" },
+  { value: "OMX", label: "OMX" },
+  { value: "OTHER", label: "OTHER" },
+  { value: "SEHK", label: "SEHK" },
+  { value: "SGX", label: "SGX" },
+  { value: "SSE", label: "SSE" },
+  { value: "STO", label: "STO" },
+  { value: "SWX", label: "SWX" },
+  { value: "SZSE", label: "SZSE" },
+  { value: "TSX", label: "TSX" },
+  { value: "TWSE", label: "TWSE" },
+  { value: "VSE", label: "VSE" },
+];

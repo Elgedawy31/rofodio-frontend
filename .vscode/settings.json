@@ -1,0 +1,50 @@
+{
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
+  "workbench.colorCustomizations": {
+    "activityBar.activeBackground": "#57ab6e",
+    "activityBar.background": "#57ab6e",
+    "activityBar.foreground": "#15202b",
+    "activityBar.inactiveForeground": "#15202b99",
+    "activityBarBadge.background": "#6c55aa",
+    "activityBarBadge.foreground": "#e7e7e7",
+    "sash.hoverBorder": "#57ab6e",
+    "statusBar.background": "#458a58",
+    "statusBar.foreground": "#e7e7e7",
+    "statusBarItem.hoverBackground": "#57ab6e",
+    "statusBarItem.remoteBackground": "#458a58",
+    "statusBarItem.remoteForeground": "#e7e7e7",
+    "commandCenter.border": "#e7e7e799",
+    "titleBar.activeBackground": "#458a58",
+    "titleBar.activeForeground": "#e7e7e7",
+    "titleBar.inactiveBackground": "#458a5899",
+    "titleBar.inactiveForeground": "#e7e7e799"
+  },
+  "peacock.color": "#458a58",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.detectIndentation": false,
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.turbo/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true
+  },
+  "CodeGPT.apiKey": "LM Studio"
+}

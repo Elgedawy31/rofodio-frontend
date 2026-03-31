@@ -1,0 +1,4371 @@
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+  border: 1px solid #E5E7EB;
+  background-color: #FCFCFD;
+}
+
+.dark .react-grid-item {
+  border: 1px solid #4B5563;
+}
+.react-grid-item img {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+.react-grid-item.resizing {
+  transition: none;
+  z-index: 1;
+  will-change: width, height;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+.react-grid-item.dropping {
+  visibility: hidden;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: red;
+  opacity: 0.2;
+  transition-duration: 100ms;
+  z-index: 2;
+  -webkit-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+
+.react-grid-item.react-grid-placeholder.placeholder-resizing {
+  transition: none;
+}
+
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid rgba(0, 0, 0, 0.4);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+}
+
+.react-resizable-hide > .react-resizable-handle {
+  display: none;
+}
+
+.react-grid-item > .react-resizable-handle.react-resizable-handle-sw {
+  bottom: 0;
+  left: 0;
+  cursor: sw-resize;
+  transform: rotate(90deg);
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-nw {
+  top: 0;
+  left: 0;
+  cursor: nw-resize;
+  transform: rotate(180deg);
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-ne {
+  top: 0;
+  right: 0;
+  cursor: ne-resize;
+  transform: rotate(270deg);
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-w,
+.react-grid-item > .react-resizable-handle.react-resizable-handle-e {
+  top: 50%;
+  margin-top: -10px;
+  cursor: ew-resize;
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-w {
+  left: 0;
+  transform: rotate(135deg);
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-e {
+  right: 0;
+  transform: rotate(315deg);
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-n,
+.react-grid-item > .react-resizable-handle.react-resizable-handle-s {
+  left: 50%;
+  margin-left: -10px;
+  cursor: ns-resize;
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-n {
+  top: 0;
+  transform: rotate(225deg);
+}
+.react-grid-item > .react-resizable-handle.react-resizable-handle-s {
+  bottom: 0;
+  transform: rotate(45deg);
+}
+.react-resizable {
+  position: relative;
+}
+.react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  box-sizing: border-box;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2IDYiIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiNmZmZmZmYwMCIgeD0iMHB4IiB5PSIwcHgiIHdpZHRoPSI2cHgiIGhlaWdodD0iNnB4Ij48ZyBvcGFjaXR5PSIwLjMwMiI+PHBhdGggZD0iTSA2IDYgTCAwIDYgTCAwIDQuMiBMIDQgNC4yIEwgNC4yIDQuMiBMIDQuMiAwIEwgNiAwIEwgNiA2IEwgNiA2IFoiIGZpbGw9IiMwMDAwMDAiLz48L2c+PC9zdmc+");
+  background-position: bottom right;
+  padding: 0 3px 3px 0;
+}
+.react-resizable-handle-sw {
+  bottom: 0;
+  left: 0;
+  cursor: sw-resize;
+  transform: rotate(90deg);
+}
+.react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+.react-resizable-handle-nw {
+  top: 0;
+  left: 0;
+  cursor: nw-resize;
+  transform: rotate(180deg);
+}
+.react-resizable-handle-ne {
+  top: 0;
+  right: 0;
+  cursor: ne-resize;
+  transform: rotate(270deg);
+}
+.react-resizable-handle-w,
+.react-resizable-handle-e {
+  top: 50%;
+  margin-top: -10px;
+  cursor: ew-resize;
+}
+.react-resizable-handle-w {
+  left: 0;
+  transform: rotate(135deg);
+}
+.react-resizable-handle-e {
+  right: 0;
+  transform: rotate(315deg);
+}
+.react-resizable-handle-n,
+.react-resizable-handle-s {
+  left: 50%;
+  margin-left: -10px;
+  cursor: ns-resize;
+}
+.react-resizable-handle-n {
+  top: 0;
+  transform: rotate(225deg);
+}
+.react-resizable-handle-s {
+  bottom: 0;
+  transform: rotate(45deg);
+}
+@-webkit-keyframes marching-ants {
+  0% {
+    background-position:
+      0 0,
+      0 100%,
+      0 0,
+      100% 0;
+  }
+  to {
+    background-position:
+      20px 0,
+      -20px 100%,
+      0 -20px,
+      100% 20px;
+  }
+}
+@keyframes marching-ants {
+  0% {
+    background-position:
+      0 0,
+      0 100%,
+      0 0,
+      100% 0;
+  }
+  to {
+    background-position:
+      20px 0,
+      -20px 100%,
+      0 -20px,
+      100% 20px;
+  }
+}
+:root {
+  --rc-drag-handle-size: 12px;
+  --rc-drag-handle-mobile-size: 24px;
+  --rc-drag-handle-bg-colour: rgba(0, 0, 0, 0.2);
+  --rc-drag-bar-size: 6px;
+  --rc-border-color: rgba(255, 255, 255, 0.7);
+  --rc-focus-color: #0088ff;
+}
+.ReactCrop {
+  position: relative;
+  display: inline-block;
+  cursor: crosshair;
+  max-width: 100%;
+}
+.ReactCrop *,
+.ReactCrop *:before,
+.ReactCrop *:after {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.ReactCrop--disabled,
+.ReactCrop--locked {
+  cursor: inherit;
+}
+.ReactCrop__child-wrapper {
+  overflow: hidden;
+  max-height: inherit;
+}
+.ReactCrop__child-wrapper > img,
+.ReactCrop__child-wrapper > video {
+  display: block;
+  max-width: 100%;
+  max-height: inherit;
+}
+.ReactCrop:not(.ReactCrop--disabled) .ReactCrop__child-wrapper > img,
+.ReactCrop:not(.ReactCrop--disabled) .ReactCrop__child-wrapper > video {
+  -ms-touch-action: none;
+  touch-action: none;
+}
+.ReactCrop:not(.ReactCrop--disabled) .ReactCrop__crop-selection {
+  -ms-touch-action: none;
+  touch-action: none;
+}
+.ReactCrop__crop-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.ReactCrop__crop-selection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  cursor: move;
+}
+.ReactCrop--disabled .ReactCrop__crop-selection {
+  cursor: inherit;
+}
+.ReactCrop--circular-crop .ReactCrop__crop-selection {
+  border-radius: 50%;
+}
+.ReactCrop--circular-crop .ReactCrop__crop-selection:after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  border: 1px solid var(--rc-border-color);
+  opacity: 0.3;
+}
+.ReactCrop--no-animate .ReactCrop__crop-selection {
+  outline: 1px dashed white;
+}
+.ReactCrop__crop-selection:not(
+    .ReactCrop--no-animate .ReactCrop__crop-selection
+  ) {
+  -webkit-animation: marching-ants 1s;
+  animation: marching-ants 1s;
+  background-image:
+    -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      color-stop(50%, #fff),
+      color-stop(50%, #444)
+    ),
+    -webkit-gradient(linear, left top, right top, color-stop(50%, #fff), color-stop(50%, #444)),
+    -webkit-gradient(linear, left top, left bottom, color-stop(50%, #fff), color-stop(50%, #444)),
+    -webkit-gradient(linear, left top, left bottom, color-stop(50%, #fff), color-stop(50%, #444));
+  background-image: linear-gradient(to right, #fff 50%, #444 50%),
+    linear-gradient(to right, #fff 50%, #444 50%),
+    linear-gradient(to bottom, #fff 50%, #444 50%),
+    linear-gradient(to bottom, #fff 50%, #444 50%);
+  background-size:
+    10px 1px,
+    10px 1px,
+    1px 10px,
+    1px 10px;
+  background-position:
+    0 0,
+    0 100%,
+    0 0,
+    100% 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  color: #fff;
+  -webkit-animation-play-state: running;
+  animation-play-state: running;
+  -webkit-animation-timing-function: linear;
+  animation-timing-function: linear;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
+}
+.ReactCrop__crop-selection:focus {
+  outline: 2px solid var(--rc-focus-color);
+  outline-offset: -1px;
+}
+.ReactCrop--invisible-crop .ReactCrop__crop-mask,
+.ReactCrop--invisible-crop .ReactCrop__crop-selection {
+  display: none;
+}
+.ReactCrop__rule-of-thirds-vt:before,
+.ReactCrop__rule-of-thirds-vt:after,
+.ReactCrop__rule-of-thirds-hz:before,
+.ReactCrop__rule-of-thirds-hz:after {
+  content: "";
+  display: block;
+  position: absolute;
+  background-color: #fff6;
+}
+.ReactCrop__rule-of-thirds-vt:before,
+.ReactCrop__rule-of-thirds-vt:after {
+  width: 1px;
+  height: 100%;
+}
+.ReactCrop__rule-of-thirds-vt:before {
+  left: 33.3333333333%;
+}
+.ReactCrop__rule-of-thirds-vt:after {
+  left: 66.6666666667%;
+}
+.ReactCrop__rule-of-thirds-hz:before,
+.ReactCrop__rule-of-thirds-hz:after {
+  width: 100%;
+  height: 1px;
+}
+.ReactCrop__rule-of-thirds-hz:before {
+  top: 33.3333333333%;
+}
+.ReactCrop__rule-of-thirds-hz:after {
+  top: 66.6666666667%;
+}
+.ReactCrop__drag-handle {
+  position: absolute;
+  width: var(--rc-drag-handle-size);
+  height: var(--rc-drag-handle-size);
+  background-color: var(--rc-drag-handle-bg-colour);
+  border: 1px solid var(--rc-border-color);
+}
+.ReactCrop__drag-handle:focus {
+  background: var(--rc-focus-color);
+}
+.ReactCrop .ord-nw {
+  top: 0;
+  left: 0;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  cursor: nw-resize;
+}
+.ReactCrop .ord-n {
+  top: 0;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  cursor: n-resize;
+}
+.ReactCrop .ord-ne {
+  top: 0;
+  right: 0;
+  -webkit-transform: translate(50%, -50%);
+  transform: translate(50%, -50%);
+  cursor: ne-resize;
+}
+.ReactCrop .ord-e {
+  top: 50%;
+  right: 0;
+  -webkit-transform: translate(50%, -50%);
+  transform: translate(50%, -50%);
+  cursor: e-resize;
+}
+.ReactCrop .ord-se {
+  bottom: 0;
+  right: 0;
+  -webkit-transform: translate(50%, 50%);
+  transform: translate(50%, 50%);
+  cursor: se-resize;
+}
+.ReactCrop .ord-s {
+  bottom: 0;
+  left: 50%;
+  -webkit-transform: translate(-50%, 50%);
+  transform: translate(-50%, 50%);
+  cursor: s-resize;
+}
+.ReactCrop .ord-sw {
+  bottom: 0;
+  left: 0;
+  -webkit-transform: translate(-50%, 50%);
+  transform: translate(-50%, 50%);
+  cursor: sw-resize;
+}
+.ReactCrop .ord-w {
+  top: 50%;
+  left: 0;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  cursor: w-resize;
+}
+.ReactCrop__disabled .ReactCrop__drag-handle {
+  cursor: inherit;
+}
+.ReactCrop__drag-bar {
+  position: absolute;
+}
+.ReactCrop__drag-bar.ord-n {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--rc-drag-bar-size);
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+.ReactCrop__drag-bar.ord-e {
+  right: 0;
+  top: 0;
+  width: var(--rc-drag-bar-size);
+  height: 100%;
+  -webkit-transform: translate(50%);
+  transform: translate(50%);
+}
+.ReactCrop__drag-bar.ord-s {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--rc-drag-bar-size);
+  -webkit-transform: translateY(50%);
+  transform: translateY(50%);
+}
+.ReactCrop__drag-bar.ord-w {
+  top: 0;
+  left: 0;
+  width: var(--rc-drag-bar-size);
+  height: 100%;
+  -webkit-transform: translate(-50%);
+  transform: translate(-50%);
+}
+.ReactCrop--new-crop .ReactCrop__drag-bar,
+.ReactCrop--new-crop .ReactCrop__drag-handle,
+.ReactCrop--fixed-aspect .ReactCrop__drag-bar,
+.ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-n,
+.ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-e,
+.ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-s,
+.ReactCrop--fixed-aspect .ReactCrop__drag-handle.ord-w {
+  display: none;
+}
+@media (pointer: coarse) {
+  .ReactCrop .ord-n,
+  .ReactCrop .ord-e,
+  .ReactCrop .ord-s,
+  .ReactCrop .ord-w {
+    display: none;
+  }
+  .ReactCrop__drag-handle {
+    width: var(--rc-drag-handle-mobile-size);
+    height: var(--rc-drag-handle-mobile-size);
+  }
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--primary-400, 156 140 255));
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--primary-400, 156 140 255));
+}
+
+@keyframes scale-check {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scale-uncheck {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.animate-scale-check {
+  animation: scale-check 0.2s ease-out forwards;
+}
+
+.animate-scale-uncheck {
+  animation: scale-uncheck 0.2s ease-out forwards;
+}
+*,
+::before,
+::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+} /*
+! tailwindcss v3.4.16 | MIT License | https://tailwindcss.com
+*/ /*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: "";
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+.react-grid-layout hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+.react-grid-layout h1,
+.react-grid-layout h2,
+.react-grid-layout h3,
+.react-grid-layout h4,
+.react-grid-layout h5,
+.react-grid-layout h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+.react-grid-layout a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+.react-grid-layout b,
+.react-grid-layout strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+.react-grid-layout code,
+.react-grid-layout kbd,
+.react-grid-layout samp,
+.react-grid-layout pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+.react-grid-layout small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+.react-grid-layout sub,
+.react-grid-layout sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.react-grid-layout sub {
+  bottom: -0.25em;
+}
+
+.react-grid-layout sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+.react-grid-layout table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+.react-grid-layout button,
+.react-grid-layout input,
+.react-grid-layout optgroup,
+.react-grid-layout select,
+.react-grid-layout textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+.react-grid-layout button,
+.react-grid-layout select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+.react-grid-layout button,
+.react-grid-layout input:where([type="button"]),
+.react-grid-layout input:where([type="reset"]),
+.react-grid-layout input:where([type="submit"]) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+.react-grid-layout :-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+.react-grid-layout :-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+.react-grid-layout progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+.react-grid-layout ::-webkit-inner-spin-button,
+.react-grid-layout ::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+.react-grid-layout [type="search"] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+.react-grid-layout ::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+.react-grid-layout ::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+.react-grid-layout summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+.react-grid-layout blockquote,
+.react-grid-layout dl,
+.react-grid-layout dd,
+.react-grid-layout h1,
+.react-grid-layout h2,
+.react-grid-layout h3,
+.react-grid-layout h4,
+.react-grid-layout h5,
+.react-grid-layout h6,
+.react-grid-layout hr,
+.react-grid-layout figure,
+.react-grid-layout p,
+.react-grid-layout pre {
+  margin: 0;
+}
+
+.react-grid-layout fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+.react-grid-layout legend {
+  padding: 0;
+}
+
+.react-grid-layout ol,
+.react-grid-layout ul,
+.react-grid-layout menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+.react-grid-layout dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+.react-grid-layout textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+.react-grid-layout input::-moz-placeholder,
+.react-grid-layout textarea::-moz-placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+.react-grid-layout input::placeholder,
+.react-grid-layout textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+.react-grid-layout button,
+.react-grid-layout [role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+.react-grid-layout :disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+.react-grid-layout img,
+.react-grid-layout svg,
+.react-grid-layout video,
+.react-grid-layout canvas,
+.react-grid-layout audio,
+.react-grid-layout iframe,
+.react-grid-layout embed,
+.react-grid-layout object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+.react-grid-layout img,
+.react-grid-layout video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+.react-grid-layout [hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+.react-grid-layout [type="text"],
+.react-grid-layout input:where(:not([type])),
+.react-grid-layout [type="email"],
+.react-grid-layout [type="url"],
+.react-grid-layout [type="password"],
+.react-grid-layout [type="number"],
+.react-grid-layout [type="date"],
+.react-grid-layout [type="datetime-local"],
+.react-grid-layout [type="month"],
+.react-grid-layout [type="search"],
+.react-grid-layout [type="tel"],
+.react-grid-layout [type="time"],
+.react-grid-layout [type="week"],
+.react-grid-layout [multiple],
+.react-grid-layout textarea,
+.react-grid-layout select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border-color: #6b7280;
+  border-width: 1px;
+  border-radius: 0px;
+  padding-top: 0.5rem;
+  padding-right: 0.75rem;
+  padding-bottom: 0.5rem;
+  padding-left: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  --tw-shadow: 0 0 #0000;
+}
+
+.react-grid-layout [type="text"]:focus,
+.react-grid-layout input:where(:not([type])):focus,
+.react-grid-layout [type="email"]:focus,
+.react-grid-layout [type="url"]:focus,
+.react-grid-layout [type="password"]:focus,
+.react-grid-layout [type="number"]:focus,
+.react-grid-layout [type="date"]:focus,
+.react-grid-layout [type="datetime-local"]:focus,
+.react-grid-layout [type="month"]:focus,
+.react-grid-layout [type="search"]:focus,
+.react-grid-layout [type="tel"]:focus,
+.react-grid-layout [type="time"]:focus,
+.react-grid-layout [type="week"]:focus,
+.react-grid-layout [multiple]:focus,
+.react-grid-layout textarea:focus,
+.react-grid-layout select:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-inset: var(--tw-empty, /*!*/ /*!*/);
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: #2563eb;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow);
+  border-color: #2563eb;
+}
+
+.react-grid-layout input::-moz-placeholder,
+.react-grid-layout textarea::-moz-placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+.react-grid-layout input::placeholder,
+.react-grid-layout textarea::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+.react-grid-layout ::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+.react-grid-layout ::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  text-align: inherit;
+}
+
+.react-grid-layout ::-webkit-datetime-edit {
+  display: inline-flex;
+}
+
+.react-grid-layout ::-webkit-datetime-edit,
+.react-grid-layout ::-webkit-datetime-edit-year-field,
+.react-grid-layout ::-webkit-datetime-edit-month-field,
+.react-grid-layout ::-webkit-datetime-edit-day-field,
+.react-grid-layout ::-webkit-datetime-edit-hour-field,
+.react-grid-layout ::-webkit-datetime-edit-minute-field,
+.react-grid-layout ::-webkit-datetime-edit-second-field,
+.react-grid-layout ::-webkit-datetime-edit-millisecond-field,
+.react-grid-layout ::-webkit-datetime-edit-meridiem-field {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.react-grid-layout select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.react-grid-layout [multiple],
+.react-grid-layout [size]:where(select:not([size="1"])) {
+  background-image: initial;
+  background-position: initial;
+  background-repeat: unset;
+  background-size: initial;
+  padding-right: 0.75rem;
+  -webkit-print-color-adjust: unset;
+  print-color-adjust: unset;
+}
+
+.react-grid-layout [type="checkbox"],
+.react-grid-layout [type="radio"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  display: inline-block;
+  vertical-align: middle;
+  background-origin: border-box;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  flex-shrink: 0;
+  height: 1rem;
+  width: 1rem;
+  color: #2563eb;
+  background-color: #fff;
+  border-color: #6b7280;
+  border-width: 1px;
+  --tw-shadow: 0 0 #0000;
+}
+
+.react-grid-layout [type="checkbox"] {
+  border-radius: 0px;
+}
+
+.react-grid-layout [type="radio"] {
+  border-radius: 100%;
+}
+
+.react-grid-layout [type="checkbox"]:focus,
+.react-grid-layout [type="radio"]:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-inset: var(--tw-empty, /*!*/ /*!*/);
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: #2563eb;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow);
+}
+
+.react-grid-layout [type="checkbox"]:checked,
+.react-grid-layout [type="radio"]:checked {
+  border-color: transparent;
+  background-color: currentColor;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.react-grid-layout [type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+}
+
+@media (forced-colors: active) {
+  .react-grid-layout [type="checkbox"]:checked {
+    -webkit-appearance: auto;
+    -moz-appearance: auto;
+    appearance: auto;
+  }
+}
+
+.react-grid-layout [type="radio"]:checked {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+
+@media (forced-colors: active) {
+  .react-grid-layout [type="radio"]:checked {
+    -webkit-appearance: auto;
+    -moz-appearance: auto;
+    appearance: auto;
+  }
+}
+
+.react-grid-layout [type="checkbox"]:checked:hover,
+.react-grid-layout [type="checkbox"]:checked:focus,
+.react-grid-layout [type="radio"]:checked:hover,
+.react-grid-layout [type="radio"]:checked:focus {
+  border-color: transparent;
+  background-color: currentColor;
+}
+
+.react-grid-layout [type="checkbox"]:indeterminate {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
+  border-color: transparent;
+  background-color: currentColor;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (forced-colors: active) {
+  .react-grid-layout [type="checkbox"]:indeterminate {
+    -webkit-appearance: auto;
+    -moz-appearance: auto;
+    appearance: auto;
+  }
+}
+
+.react-grid-layout [type="checkbox"]:indeterminate:hover,
+.react-grid-layout [type="checkbox"]:indeterminate:focus {
+  border-color: transparent;
+  background-color: currentColor;
+}
+
+.react-grid-layout [type="file"] {
+  background: unset;
+  border-color: inherit;
+  border-width: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: unset;
+  line-height: inherit;
+}
+
+.react-grid-layout [type="file"]:focus {
+  outline: 1px solid ButtonText;
+  outline: 1px auto -webkit-focus-ring-color;
+}
+.react-grid-layout .container {
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .react-grid-layout .container {
+    max-width: 640px;
+  }
+}
+@media (min-width: 768px) {
+  .react-grid-layout .container {
+    max-width: 768px;
+  }
+}
+@media (min-width: 1024px) {
+  .react-grid-layout .container {
+    max-width: 1024px;
+  }
+}
+@media (min-width: 1280px) {
+  .react-grid-layout .container {
+    max-width: 1280px;
+  }
+}
+@media (min-width: 1400px) {
+  .react-grid-layout .container {
+    max-width: 1400px;
+  }
+}
+.form-input,
+.form-textarea,
+.form-select,
+.form-multiselect {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border-color: #6b7280;
+  border-width: 1px;
+  border-radius: 0px;
+  padding-top: 0.5rem;
+  padding-right: 0.75rem;
+  padding-bottom: 0.5rem;
+  padding-left: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  --tw-shadow: 0 0 #0000;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus,
+.form-multiselect:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-inset: var(--tw-empty, /*!*/ /*!*/);
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: #2563eb;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow);
+  border-color: #2563eb;
+}
+.form-input::-moz-placeholder,
+.form-textarea::-moz-placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+.form-input::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+.form-input::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  text-align: inherit;
+}
+.form-input::-webkit-datetime-edit {
+  display: inline-flex;
+}
+.form-input::-webkit-datetime-edit,
+.form-input::-webkit-datetime-edit-year-field,
+.form-input::-webkit-datetime-edit-month-field,
+.form-input::-webkit-datetime-edit-day-field,
+.form-input::-webkit-datetime-edit-hour-field,
+.form-input::-webkit-datetime-edit-minute-field,
+.form-input::-webkit-datetime-edit-second-field,
+.form-input::-webkit-datetime-edit-millisecond-field,
+.form-input::-webkit-datetime-edit-meridiem-field {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.form-checkbox,
+.form-radio {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  display: inline-block;
+  vertical-align: middle;
+  background-origin: border-box;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  flex-shrink: 0;
+  height: 1rem;
+  width: 1rem;
+  color: #2563eb;
+  background-color: #fff;
+  border-color: #6b7280;
+  border-width: 1px;
+  --tw-shadow: 0 0 #0000;
+}
+.form-radio {
+  border-radius: 100%;
+}
+.form-checkbox:focus,
+.form-radio:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-inset: var(--tw-empty, /*!*/ /*!*/);
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: #2563eb;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow);
+}
+.form-checkbox:checked,
+.form-radio:checked {
+  border-color: transparent;
+  background-color: currentColor;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.form-radio:checked {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+@media (forced-colors: active) {
+  .form-radio:checked {
+    -webkit-appearance: auto;
+    -moz-appearance: auto;
+    appearance: auto;
+  }
+}
+.form-checkbox:checked:hover,
+.form-checkbox:checked:focus,
+.form-radio:checked:hover,
+.form-radio:checked:focus {
+  border-color: transparent;
+  background-color: currentColor;
+}
+.react-grid-layout .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.react-grid-layout .pointer-events-none {
+  pointer-events: none;
+}
+.react-grid-layout .visible {
+  visibility: visible;
+}
+.react-grid-layout .invisible {
+  visibility: hidden;
+}
+.react-grid-layout .collapse {
+  visibility: collapse;
+}
+.react-grid-layout .fixed {
+  position: fixed;
+}
+.react-grid-layout .absolute {
+  position: absolute;
+}
+.react-grid-layout .relative {
+  position: relative;
+}
+.react-grid-layout .sticky {
+  position: sticky;
+}
+.react-grid-layout .inset-0 {
+  inset: 0px;
+}
+.react-grid-layout .-bottom-14 {
+  bottom: -3.5rem;
+}
+.react-grid-layout .-bottom-8 {
+  bottom: -2rem;
+}
+.react-grid-layout .-left-3 {
+  left: -0.75rem;
+}
+.react-grid-layout .-right-1 {
+  right: -0.25rem;
+}
+.react-grid-layout .-right-2 {
+  right: -0.5rem;
+}
+.react-grid-layout .-top-1 {
+  top: -0.25rem;
+}
+.react-grid-layout .-top-2 {
+  top: -0.5rem;
+}
+.react-grid-layout .-top-8 {
+  top: -2rem;
+}
+.react-grid-layout .bottom-0 {
+  bottom: 0px;
+}
+.react-grid-layout .bottom-2 {
+  bottom: 0.5rem;
+}
+.react-grid-layout .bottom-full {
+  bottom: 100%;
+}
+.react-grid-layout .left-0 {
+  left: 0px;
+}
+.react-grid-layout .left-1 {
+  left: 0.25rem;
+}
+.react-grid-layout .left-1\/2 {
+  left: 50%;
+}
+.react-grid-layout .left-3 {
+  left: 0.75rem;
+}
+.react-grid-layout .right-0 {
+  right: 0px;
+}
+.react-grid-layout .right-3 {
+  right: 0.75rem;
+}
+.react-grid-layout .right-4 {
+  right: 1rem;
+}
+.react-grid-layout .right-auto {
+  right: auto;
+}
+.react-grid-layout .top-0 {
+  top: 0px;
+}
+.react-grid-layout .top-1 {
+  top: 0.25rem;
+}
+.react-grid-layout .top-1\/2 {
+  top: 50%;
+}
+.react-grid-layout .top-16 {
+  top: 4rem;
+}
+.react-grid-layout .top-2\.5 {
+  top: 0.625rem;
+}
+.react-grid-layout .top-4 {
+  top: 1rem;
+}
+.react-grid-layout .top-full {
+  top: 100%;
+}
+.react-grid-layout .z-10 {
+  z-index: 10;
+}
+.react-grid-layout .z-20 {
+  z-index: 20;
+}
+.react-grid-layout .z-30 {
+  z-index: 30;
+}
+.react-grid-layout .z-40 {
+  z-index: 40;
+}
+.react-grid-layout .z-50 {
+  z-index: 50;
+}
+.react-grid-layout .z-\[999999\] {
+  z-index: 999999;
+}
+.react-grid-layout .z-\[9999\] {
+  z-index: 9999;
+}
+.react-grid-layout .m-4 {
+  margin: 1rem;
+}
+.react-grid-layout .mx-1 {
+  margin-left: 0.25rem;
+  margin-right: 0.25rem;
+}
+.react-grid-layout .mx-4 {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+.react-grid-layout .mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.react-grid-layout .my-2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.react-grid-layout .my-4 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.react-grid-layout .my-5 {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.react-grid-layout .-mb-1\.5 {
+  margin-bottom: -0.375rem;
+}
+.react-grid-layout .-ml-1 {
+  margin-left: -0.25rem;
+}
+.react-grid-layout .-mr-48 {
+  margin-right: -12rem;
+}
+.react-grid-layout .-mr-px {
+  margin-right: -1px;
+}
+.react-grid-layout .mb-0\.5 {
+  margin-bottom: 0.125rem;
+}
+.react-grid-layout .mb-1 {
+  margin-bottom: 0.25rem;
+}
+.react-grid-layout .mb-10 {
+  margin-bottom: 2.5rem;
+}
+.react-grid-layout .mb-2 {
+  margin-bottom: 0.5rem;
+}
+.react-grid-layout .mb-3 {
+  margin-bottom: 0.75rem;
+}
+.react-grid-layout .mb-4 {
+  margin-bottom: 1rem;
+}
+.react-grid-layout .mb-5 {
+  margin-bottom: 1.25rem;
+}
+.react-grid-layout .mb-6 {
+  margin-bottom: 1.5rem;
+}
+.react-grid-layout .mb-7 {
+  margin-bottom: 1.75rem;
+}
+.react-grid-layout .mb-8 {
+  margin-bottom: 2rem;
+}
+.react-grid-layout .ml-1 {
+  margin-left: 0.25rem;
+}
+.react-grid-layout .ml-12 {
+  margin-left: 3rem;
+}
+.react-grid-layout .ml-2 {
+  margin-left: 0.5rem;
+}
+.react-grid-layout .ml-20 {
+  margin-left: 5rem;
+}
+.react-grid-layout .ml-3 {
+  margin-left: 0.75rem;
+}
+.react-grid-layout .ml-4 {
+  margin-left: 1rem;
+}
+.react-grid-layout .ml-6 {
+  margin-left: 1.5rem;
+}
+.react-grid-layout .ml-auto {
+  margin-left: auto;
+}
+.react-grid-layout .mr-1 {
+  margin-right: 0.25rem;
+}
+.react-grid-layout .mr-2 {
+  margin-right: 0.5rem;
+}
+.react-grid-layout .mr-3 {
+  margin-right: 0.75rem;
+}
+.react-grid-layout .mr-4 {
+  margin-right: 1rem;
+}
+.react-grid-layout .mt-1 {
+  margin-top: 0.25rem;
+}
+.react-grid-layout .mt-2 {
+  margin-top: 0.5rem;
+}
+.react-grid-layout .mt-3 {
+  margin-top: 0.75rem;
+}
+.react-grid-layout .mt-4 {
+  margin-top: 1rem;
+}
+.react-grid-layout .mt-5 {
+  margin-top: 1.25rem;
+}
+.react-grid-layout .mt-6 {
+  margin-top: 1.5rem;
+}
+.react-grid-layout .mt-8 {
+  margin-top: 2rem;
+}
+.react-grid-layout .mt-\[10\%\] {
+  margin-top: 10%;
+}
+.react-grid-layout .mt-\[25\%\] {
+  margin-top: 25%;
+}
+.react-grid-layout .mt-\[3px\] {
+  margin-top: 3px;
+}
+.react-grid-layout .mt-\[50\%\] {
+  margin-top: 50%;
+}
+.react-grid-layout .mt-auto {
+  margin-top: auto;
+}
+.react-grid-layout .box-content {
+  box-sizing: content-box;
+}
+.react-grid-layout .block {
+  display: block;
+}
+.react-grid-layout .inline-block {
+  display: inline-block;
+}
+.react-grid-layout .inline {
+  display: inline;
+}
+.react-grid-layout .flex {
+  display: flex;
+}
+.react-grid-layout .inline-flex {
+  display: inline-flex;
+}
+.react-grid-layout .table {
+  display: table;
+}
+.react-grid-layout .grid {
+  display: grid;
+}
+.react-grid-layout .hidden {
+  display: none;
+}
+.react-grid-layout .h-10 {
+  height: 2.5rem;
+}
+.react-grid-layout .h-12 {
+  height: 3rem;
+}
+.react-grid-layout .h-14 {
+  height: 3.5rem;
+}
+.react-grid-layout .h-16 {
+  height: 4rem;
+}
+.react-grid-layout .h-2 {
+  height: 0.5rem;
+}
+.react-grid-layout .h-2\.5 {
+  height: 0.625rem;
+}
+.react-grid-layout .h-20 {
+  height: 5rem;
+}
+.react-grid-layout .h-28 {
+  height: 7rem;
+}
+.react-grid-layout .h-3 {
+  height: 0.75rem;
+}
+.react-grid-layout .h-32 {
+  height: 8rem;
+}
+.react-grid-layout .h-4 {
+  height: 1rem;
+}
+.react-grid-layout .h-40 {
+  height: 10rem;
+}
+.react-grid-layout .h-44 {
+  height: 11rem;
+}
+.react-grid-layout .h-5 {
+  height: 1.25rem;
+}
+.react-grid-layout .h-6 {
+  height: 1.5rem;
+}
+.react-grid-layout .h-8 {
+  height: 2rem;
+}
+.react-grid-layout .h-\[100vh\] {
+  height: 100vh;
+}
+.react-grid-layout .h-\[300px\] {
+  height: 300px;
+}
+.react-grid-layout.h-\[320px\] {
+  height: 320px;
+}
+.react-grid-layout .h-\[400px\] {
+  height: 400px;
+}
+.react-grid-layout .h-\[48px\] {
+  height: 48px;
+}
+.react-grid-layout .h-\[60\%\] {
+  height: 60%;
+}
+.react-grid-layout .h-\[64vh\] {
+  height: 64vh;
+}
+.react-grid-layout .h-\[calc\(100dvh-130px\)\] {
+  height: calc(100dvh - 130px);
+}
+.react-grid-layout .h-\[calc\(100vh-100px\)\] {
+  height: calc(100vh - 100px);
+}
+.react-grid-layout .h-full {
+  height: 100%;
+}
+.react-grid-layout .h-screen {
+  height: 100vh;
+}
+.react-grid-layout .max-h-60 {
+  max-height: 15rem;
+}
+.react-grid-layout .max-h-72 {
+  max-height: 18rem;
+}
+.react-grid-layout .max-h-\[100vh\] {
+  max-height: 100vh;
+}
+.react-grid-layout .max-h-\[300px\] {
+  max-height: 300px;
+}
+.react-grid-layout .max-h-\[60vh\] {
+  max-height: 60vh;
+}
+.react-grid-layout .max-h-\[91vh\] {
+  max-height: 91vh;
+}
+.react-grid-layout .max-h-\[calc\(100vh-350px\)\] {
+  max-height: calc(100vh - 350px);
+}
+.react-grid-layout .min-h-10 {
+  min-height: 2.5rem;
+}
+.react-grid-layout .min-h-16 {
+  min-height: 4rem;
+}
+.react-grid-layout .min-h-\[100dvh\] {
+  min-height: 100dvh;
+}
+.react-grid-layout .min-h-\[150px\] {
+  min-height: 150px;
+}
+.react-grid-layout .min-h-\[40px\] {
+  min-height: 40px;
+}
+.react-grid-layout .min-h-\[55\%\] {
+  min-height: 55%;
+}
+.react-grid-layout .min-h-full {
+  min-height: 100%;
+}
+.react-grid-layout .min-h-screen {
+  min-height: 100vh;
+}
+.react-grid-layout .w-10 {
+  width: 2.5rem;
+}
+.react-grid-layout .w-11 {
+  width: 2.75rem;
+}
+.react-grid-layout .w-12 {
+  width: 3rem;
+}
+.react-grid-layout .w-14 {
+  width: 3.5rem;
+}
+.react-grid-layout .w-16 {
+  width: 4rem;
+}
+.react-grid-layout .w-2 {
+  width: 0.5rem;
+}
+.react-grid-layout .w-2\.5 {
+  width: 0.625rem;
+}
+.react-grid-layout .w-20 {
+  width: 5rem;
+}
+.react-grid-layout .w-24 {
+  width: 6rem;
+}
+.react-grid-layout .w-28 {
+  width: 7rem;
+}
+.react-grid-layout .w-3 {
+  width: 0.75rem;
+}
+.react-grid-layout .w-32 {
+  width: 8rem;
+}
+.react-grid-layout .w-36 {
+  width: 9rem;
+}
+.react-grid-layout .w-4 {
+  width: 1rem;
+}
+.react-grid-layout .w-40 {
+  width: 10rem;
+}
+.react-grid-layout .w-44 {
+  width: 11rem;
+}
+.react-grid-layout .w-48 {
+  width: 12rem;
+}
+.react-grid-layout .w-5 {
+  width: 1.25rem;
+}
+.react-grid-layout .w-56 {
+  width: 14rem;
+}
+.react-grid-layout .w-6 {
+  width: 1.5rem;
+}
+.react-grid-layout .w-64 {
+  width: 16rem;
+}
+.react-grid-layout .w-8 {
+  width: 2rem;
+}
+.react-grid-layout .w-80 {
+  width: 20rem;
+}
+.react-grid-layout .w-\[105px\] {
+  width: 105px;
+}
+.react-grid-layout .w-\[300px\] {
+  width: 300px;
+}
+.react-grid-layout .w-\[400px\] {
+  width: 400px;
+}
+.react-grid-layout .w-\[500px\] {
+  width: 500px;
+}
+.react-grid-layout .w-\[75\%\] {
+  width: 75%;
+}
+.react-grid-layout .w-\[80\%\] {
+  width: 80%;
+}
+.react-grid-layout .w-\[90\%\] {
+  width: 90%;
+}
+.react-grid-layout .w-fit {
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.react-grid-layout .w-full {
+  width: 100%;
+}
+.react-grid-layout .w-px {
+  width: 1px;
+}
+.react-grid-layout .min-w-0 {
+  min-width: 0px;
+}
+.react-grid-layout .min-w-12 {
+  min-width: 3rem;
+}
+.react-grid-layout .min-w-44 {
+  min-width: 11rem;
+}
+.react-grid-layout .min-w-80 {
+  min-width: 20rem;
+}
+.react-grid-layout .min-w-\[100px\] {
+  min-width: 100px;
+}
+.react-grid-layout .min-w-\[50px\] {
+  min-width: 50px;
+}
+.react-grid-layout .min-w-full {
+  min-width: 100%;
+}
+.react-grid-layout .max-w-2xl {
+  max-width: 42rem;
+}
+.react-grid-layout .max-w-40 {
+  max-width: 10rem;
+}
+.react-grid-layout .max-w-\[16rem\] {
+  max-width: 16rem;
+}
+.react-grid-layout .max-w-\[200px\] {
+  max-width: 200px;
+}
+.react-grid-layout .max-w-md {
+  max-width: 28rem;
+}
+.react-grid-layout .max-w-sm {
+  max-width: 24rem;
+}
+.react-grid-layout .max-w-xl {
+  max-width: 36rem;
+}
+.react-grid-layout .flex-1 {
+  flex: 1 1 0%;
+}
+.react-grid-layout .flex-shrink-0 {
+  flex-shrink: 0;
+}
+.react-grid-layout .shrink-0 {
+  flex-shrink: 0;
+}
+.react-grid-layout .flex-grow {
+  flex-grow: 1;
+}
+.react-grid-layout .grow {
+  flex-grow: 1;
+}
+.react-grid-layout .origin-top-right {
+  transform-origin: top right;
+}
+.react-grid-layout .-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .-translate-x-full {
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .-translate-y-2 {
+  --tw-translate-y: -0.5rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .translate-x-0 {
+  --tw-translate-x: 0px;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .translate-x-1\/3 {
+  --tw-translate-x: 33.333333%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .translate-x-6 {
+  --tw-translate-x: 1.5rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .translate-x-full {
+  --tw-translate-x: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .translate-y-0 {
+  --tw-translate-y: 0px;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .rotate-180 {
+  --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .rotate-\[135deg\] {
+  --tw-rotate: 135deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.react-grid-layout .transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+.react-grid-layout .cursor-default {
+  cursor: default;
+}
+.react-grid-layout .cursor-not-allowed {
+  cursor: not-allowed;
+}
+.react-grid-layout .cursor-pointer {
+  cursor: pointer;
+}
+.react-grid-layout .cursor-text {
+  cursor: text;
+}
+.react-grid-layout .select-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.react-grid-layout .resize-none {
+  resize: none;
+}
+.react-grid-layout .resize {
+  resize: both;
+}
+.react-grid-layout .appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+.react-grid-layout .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.react-grid-layout .grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.react-grid-layout .grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.react-grid-layout .grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.react-grid-layout .flex-col {
+  flex-direction: column;
+}
+.react-grid-layout .flex-col-reverse {
+  flex-direction: column-reverse;
+}
+.react-grid-layout .flex-wrap {
+  flex-wrap: wrap;
+}
+.react-grid-layout .items-start {
+  align-items: flex-start;
+}
+.react-grid-layout .items-end {
+  align-items: flex-end;
+}
+.react-grid-layout .items-center {
+  align-items: center;
+}
+.react-grid-layout .justify-start {
+  justify-content: flex-start;
+}
+.react-grid-layout .justify-end {
+  justify-content: flex-end;
+}
+.react-grid-layout .justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-around {
+  justify-content: space-around;
+}
+.react-grid-layout .gap-1 {
+  gap: 0.25rem;
+}
+.react-grid-layout .gap-1\.5 {
+  gap: 0.375rem;
+}
+.react-grid-layout .gap-2 {
+  gap: 0.5rem;
+}
+.react-grid-layout .gap-3 {
+  gap: 0.75rem;
+}
+.react-grid-layout .gap-4 {
+  gap: 1rem;
+}
+.react-grid-layout .gap-6 {
+  gap: 1.5rem;
+}
+.react-grid-layout .gap-8 {
+  gap: 2rem;
+}
+.react-grid-layout .space-x-10 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(2.5rem * var(--tw-space-x-reverse));
+  margin-left: calc(2.5rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.react-grid-layout .space-x-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(0.5rem * var(--tw-space-x-reverse));
+  margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.react-grid-layout .space-x-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(0.75rem * var(--tw-space-x-reverse));
+  margin-left: calc(0.75rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.react-grid-layout .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(1rem * var(--tw-space-x-reverse));
+  margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.react-grid-layout .space-x-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(1.5rem * var(--tw-space-x-reverse));
+  margin-left: calc(1.5rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.react-grid-layout .space-x-8 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(2rem * var(--tw-space-x-reverse));
+  margin-left: calc(2rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.react-grid-layout .space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}
+.react-grid-layout .space-y-12 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(3rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(3rem * var(--tw-space-y-reverse));
+}
+.react-grid-layout .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
+.react-grid-layout .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}
+.react-grid-layout .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}
+.react-grid-layout .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+}
+.react-grid-layout .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(2rem * var(--tw-space-y-reverse));
+}
+.react-grid-layout .self-start {
+  align-self: flex-start;
+}
+.react-grid-layout .self-center {
+  align-self: center;
+}
+.react-grid-layout .justify-self-start {
+  justify-self: start;
+}
+.react-grid-layout .justify-self-end {
+  justify-self: end;
+}
+.react-grid-layout .justify-self-center {
+  justify-self: center;
+}
+.react-grid-layout .overflow-auto {
+  overflow: auto;
+}
+.react-grid-layout .overflow-hidden {
+  overflow: hidden;
+}
+.react-grid-layout .overflow-x-auto {
+  overflow-x: auto;
+}
+.react-grid-layout .overflow-y-auto {
+  overflow-y: auto;
+}
+.react-grid-layout .overflow-x-hidden {
+  overflow-x: hidden;
+}
+.react-grid-layout .overflow-y-hidden {
+  overflow-y: hidden;
+}
+.react-grid-layout .overflow-y-scroll {
+  overflow-y: scroll;
+}
+.react-grid-layout .truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.react-grid-layout .text-ellipsis {
+  text-overflow: ellipsis;
+}
+.react-grid-layout .whitespace-nowrap {
+  white-space: nowrap;
+}
+.react-grid-layout .whitespace-pre-line {
+  white-space: pre-line;
+}
+.react-grid-layout .rounded {
+  border-radius: 0.25rem;
+}
+.react-grid-layout .rounded-2xl {
+  border-radius: 1rem;
+}
+.react-grid-layout .rounded-3xl {
+  border-radius: 1.5rem;
+}
+.react-grid-layout .rounded-\[30px\] {
+  border-radius: 30px;
+}
+.react-grid-layout .rounded-full {
+  border-radius: 9999px;
+}
+.react-grid-layout .rounded-lg {
+  border-radius: 0.5rem;
+}
+.react-grid-layout .rounded-md {
+  border-radius: 0.375rem;
+}
+.react-grid-layout .rounded-xl {
+  border-radius: 0.75rem;
+}
+.react-grid-layout .rounded-l-3xl {
+  border-top-left-radius: 1.5rem;
+  border-bottom-left-radius: 1.5rem;
+}
+.react-grid-layout .rounded-r-3xl {
+  border-top-right-radius: 1.5rem;
+  border-bottom-right-radius: 1.5rem;
+}
+.react-grid-layout .rounded-bl-none {
+  border-bottom-left-radius: 0px;
+}
+.react-grid-layout .rounded-br-none {
+  border-bottom-right-radius: 0px;
+}
+.react-grid-layout .border {
+  border-width: 1px;
+}
+.react-grid-layout .border-0 {
+  border-width: 0px;
+}
+.react-grid-layout .border-2 {
+  border-width: 2px;
+}
+.react-grid-layout .border-b {
+  border-bottom-width: 1px;
+}
+.react-grid-layout .border-b-2 {
+  border-bottom-width: 2px;
+}
+.react-grid-layout .border-b-4 {
+  border-bottom-width: 4px;
+}
+.react-grid-layout .border-b-\[3px\] {
+  border-bottom-width: 3px;
+}
+.react-grid-layout .border-r {
+  border-right-width: 1px;
+}
+.react-grid-layout .border-t {
+  border-top-width: 1px;
+}
+.react-grid-layout .border-none {
+  border-style: none;
+}
+.react-grid-layout .border-blue-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(37 99 235 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-gray-100 {
+  --tw-border-opacity: 1;
+  border-color: rgb(243 244 246 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-gray-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(191 196 205 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-gray-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(156 163 175 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-gray-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(107 114 128 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-green-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(139 240 176 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-primary-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(
+    var(--primary-400, 156 140 255) / var(--tw-border-opacity, 1)
+  );
+}
+.react-grid-layout .border-primary-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(
+    var(--primary-500, 132 112 255) / var(--tw-border-opacity, 1)
+  );
+}
+.react-grid-layout .border-primary-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(
+    var(--primary-600, 117 95 248) / var(--tw-border-opacity, 1)
+  );
+}
+.react-grid-layout .border-primary-800 {
+  --tw-border-opacity: 1;
+  border-color: rgb(
+    var(--primary-800, 70 52 177) / var(--tw-border-opacity, 1)
+  );
+}
+.react-grid-layout .border-primary-800\/30 {
+  border-color: rgb(var(--primary-800, 70 52 177) / 0.3);
+}
+.react-grid-layout .border-red-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 178 178 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-red-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 86 86 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-slate-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-transparent {
+  border-color: transparent;
+}
+.react-grid-layout .border-white {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .border-t-transparent {
+  border-top-color: transparent;
+}
+.react-grid-layout .bg-\[\#3B5998\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 89 152 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-\[\#EBF3FF\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(235 243 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-\[\#EEF1FF\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 241 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-black {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-black\/50 {
+  background-color: rgb(0 0 0 / 0.5);
+}
+.react-grid-layout .bg-blue-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-blue-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-blue-50\/50 {
+  background-color: rgb(239 246 255 / 0.5);
+}
+.react-grid-layout .bg-blue-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 130 246 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-emerald-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(236 253 245 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-emerald-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-100\/60 {
+  background-color: rgb(243 244 246 / 0.6);
+}
+.react-grid-layout .bg-gray-200 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-300 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(191 196 205 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(107 114 128 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-gray-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 24 39 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-green-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(177 253 205 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-green-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(75 211 125 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-green-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(210 255 226 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-green-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(62 201 114 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-green-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(52 189 104 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-indigo-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 231 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-indigo-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 242 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-indigo-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(79 70 229 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-mainBg {
+  --tw-bg-opacity: 1;
+  background-color: rgb(245 247 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-orange-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 237 213 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-primary-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-100, 230 225 255) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .bg-primary-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-50, 241 238 255) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .bg-primary-50\/30 {
+  background-color: rgb(var(--primary-50, 241 238 255) / 0.3);
+}
+.react-grid-layout .bg-primary-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-500, 132 112 255) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .bg-primary-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-600, 117 95 248) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .bg-primary-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-700, 93 71 222) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .bg-primary-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-800, 70 52 177) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .bg-primary-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-900, 47 34 124) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .bg-red-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 209 209 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-red-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 116 116 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-red-50\/30 {
+  background-color: rgb(255 232 232 / 0.3);
+}
+.react-grid-layout .bg-red-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 86 86 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-red-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 73 73 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-red-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(230 57 57 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-rose-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 241 242 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-rose-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(244 63 94 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-secBg {
+  --tw-bg-opacity: 1;
+  background-color: rgb(252 253 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-teal-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(204 251 241 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-transparent {
+  background-color: transparent;
+}
+.react-grid-layout .bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-yellow-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 231 160 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-yellow-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 187 51 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .bg-opacity-25 {
+  --tw-bg-opacity: 0.25;
+}
+.react-grid-layout .bg-opacity-30 {
+  --tw-bg-opacity: 0.3;
+}
+.react-grid-layout .bg-opacity-50 {
+  --tw-bg-opacity: 0.5;
+}
+.react-grid-layout
+  .bg-\[linear-gradient\(135deg\2c
+  var\(--tw-gradient-stops\)\)\] {
+  background-image: linear-gradient(135deg, var(--tw-gradient-stops));
+}
+.react-grid-layout .from-primary-500\/\[0\.12\] {
+  --tw-gradient-from: rgb(var(--primary-500, 132 112 255) / 0.12)
+    var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.react-grid-layout .to-primary-500\/\[0\.04\] {
+  --tw-gradient-to: rgb(var(--primary-500, 132 112 255) / 0.04)
+    var(--tw-gradient-to-position);
+}
+.react-grid-layout .fill-current {
+  fill: currentColor;
+}
+.react-grid-layout .fill-primary-500 {
+  fill: rgb(var(--primary-500, 132 112 255) / 1);
+}
+.react-grid-layout .stroke-current {
+  stroke: currentColor;
+}
+.react-grid-layout .object-contain {
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+.react-grid-layout .object-cover {
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+.react-grid-layout .object-center {
+  -o-object-position: center;
+  object-position: center;
+}
+.react-grid-layout .p-0 {
+  padding: 0px;
+}
+.react-grid-layout .p-1 {
+  padding: 0.25rem;
+}
+.react-grid-layout .p-1\.5 {
+  padding: 0.375rem;
+}
+.react-grid-layout .p-2 {
+  padding: 0.5rem;
+}
+.react-grid-layout .p-3 {
+  padding: 0.75rem;
+}
+.react-grid-layout .p-4 {
+  padding: 1rem;
+}
+.react-grid-layout .p-6 {
+  padding: 1.5rem;
+}
+.react-grid-layout .p-8 {
+  padding: 2rem;
+}
+.react-grid-layout .px-0 {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+.react-grid-layout .px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.react-grid-layout .px-10 {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+.react-grid-layout .px-12 {
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+.react-grid-layout .px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.react-grid-layout .px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+.react-grid-layout .px-24 {
+  padding-left: 6rem;
+  padding-right: 6rem;
+}
+.react-grid-layout .px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.react-grid-layout .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.react-grid-layout .px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.react-grid-layout .px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.react-grid-layout .px-7 {
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+.react-grid-layout .px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.react-grid-layout .py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+.react-grid-layout .py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.react-grid-layout .py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+.react-grid-layout .py-10 {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.react-grid-layout .py-12 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+.react-grid-layout .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.react-grid-layout .py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+.react-grid-layout .py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.react-grid-layout .py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.react-grid-layout .py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+.react-grid-layout .py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.react-grid-layout .py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.react-grid-layout .pb-10 {
+  padding-bottom: 2.5rem;
+}
+.react-grid-layout .pb-12 {
+  padding-bottom: 3rem;
+}
+.react-grid-layout .pb-2 {
+  padding-bottom: 0.5rem;
+}
+.react-grid-layout .pb-20 {
+  padding-bottom: 5rem;
+}
+.react-grid-layout .pb-3 {
+  padding-bottom: 0.75rem;
+}
+.react-grid-layout .pb-4 {
+  padding-bottom: 1rem;
+}
+.react-grid-layout .pb-6 {
+  padding-bottom: 1.5rem;
+}
+.react-grid-layout .pl-0 {
+  padding-left: 0px;
+}
+.react-grid-layout .pl-10 {
+  padding-left: 2.5rem;
+}
+.react-grid-layout .pl-2 {
+  padding-left: 0.5rem;
+}
+.react-grid-layout .pl-3 {
+  padding-left: 0.75rem;
+}
+.react-grid-layout .pl-4 {
+  padding-left: 1rem;
+}
+.react-grid-layout .pl-6 {
+  padding-left: 1.5rem;
+}
+.react-grid-layout .pl-7 {
+  padding-left: 1.75rem;
+}
+.react-grid-layout .pl-9 {
+  padding-left: 2.25rem;
+}
+.react-grid-layout .pl-\[4\.5rem\] {
+  padding-left: 4.5rem;
+}
+.react-grid-layout .pr-2 {
+  padding-right: 0.5rem;
+}
+.react-grid-layout .pr-3 {
+  padding-right: 0.75rem;
+}
+.react-grid-layout .pr-4 {
+  padding-right: 1rem;
+}
+.react-grid-layout .pr-5 {
+  padding-right: 1.25rem;
+}
+.react-grid-layout .pr-6 {
+  padding-right: 1.5rem;
+}
+.react-grid-layout .pr-7 {
+  padding-right: 1.75rem;
+}
+.react-grid-layout .pt-0\.5 {
+  padding-top: 0.125rem;
+}
+.react-grid-layout .pt-2 {
+  padding-top: 0.5rem;
+}
+.react-grid-layout .pt-3 {
+  padding-top: 0.75rem;
+}
+.react-grid-layout .pt-4 {
+  padding-top: 1rem;
+}
+.react-grid-layout .pt-5 {
+  padding-top: 1.25rem;
+}
+.react-grid-layout .text-left {
+  text-align: left;
+}
+.react-grid-layout .text-center {
+  text-align: center;
+}
+.react-grid-layout .text-right {
+  text-align: right;
+}
+.align-bottom {
+  vertical-align: bottom;
+}
+.react-grid-layout .text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.react-grid-layout .text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.react-grid-layout .text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.react-grid-layout .text-\[11px\] {
+  font-size: 11px;
+}
+.react-grid-layout .text-\[16px\] {
+  font-size: 16px;
+}
+.react-grid-layout .text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.react-grid-layout .text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.react-grid-layout .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.react-grid-layout .text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.react-grid-layout .text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-light {
+  font-weight: 300;
+}
+.font-medium {
+  font-weight: 500;
+}
+.font-normal {
+  font-weight: 400;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.capitalize {
+  text-transform: capitalize;
+}
+.leading-6 {
+  line-height: 1.5rem;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.react-grid-layout .text-\[\#31941E\] {
+  --tw-text-opacity: 1;
+  color: rgb(49 148 30 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-\[\#3B5998\] {
+  --tw-text-opacity: 1;
+  color: rgb(59 89 152 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-\[\#4A4A4A\] {
+  --tw-text-opacity: 1;
+  color: rgb(74 74 74 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-blue-400 {
+  --tw-text-opacity: 1;
+  color: rgb(96 165 250 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-blue-500 {
+  --tw-text-opacity: 1;
+  color: rgb(59 130 246 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-blue-600 {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-blue-700 {
+  --tw-text-opacity: 1;
+  color: rgb(29 78 216 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-blue-800 {
+  --tw-text-opacity: 1;
+  color: rgb(30 64 175 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-cyan-500 {
+  --tw-text-opacity: 1;
+  color: rgb(6 182 212 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-100 {
+  --tw-text-opacity: 1;
+  color: rgb(243 244 246 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-300 {
+  --tw-text-opacity: 1;
+  color: rgb(191 196 205 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-500\/90 {
+  color: rgb(107 114 128 / 0.9);
+}
+.react-grid-layout .text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-700 {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-800 {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-gray-900 {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-green-500 {
+  --tw-text-opacity: 1;
+  color: rgb(62 201 114 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-green-500\/80 {
+  color: rgb(62 201 114 / 0.8);
+}
+.react-grid-layout .text-green-600 {
+  --tw-text-opacity: 1;
+  color: rgb(52 189 104 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-green-800 {
+  --tw-text-opacity: 1;
+  color: rgb(21 119 58 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-indigo-500 {
+  --tw-text-opacity: 1;
+  color: rgb(99 102 241 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-orange-300 {
+  --tw-text-opacity: 1;
+  color: rgb(253 186 116 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-orange-500 {
+  --tw-text-opacity: 1;
+  color: rgb(249 115 22 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-primary-300 {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-300, 183 172 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-primary-400 {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-400, 156 140 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-primary-500 {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-500, 132 112 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-primary-600 {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-600, 117 95 248) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-primary-800 {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-800, 70 52 177) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-primary-900 {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-900, 47 34 124) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-purple-500 {
+  --tw-text-opacity: 1;
+  color: rgb(168 85 247 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-red-500 {
+  --tw-text-opacity: 1;
+  color: rgb(255 86 86 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-red-500\/80 {
+  color: rgb(255 86 86 / 0.8);
+}
+.react-grid-layout .text-red-600 {
+  --tw-text-opacity: 1;
+  color: rgb(250 73 73 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-red-800 {
+  --tw-text-opacity: 1;
+  color: rgb(197 39 39 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-rose-600 {
+  --tw-text-opacity: 1;
+  color: rgb(225 29 72 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-teal-500 {
+  --tw-text-opacity: 1;
+  color: rgb(20 184 166 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-yellow-500 {
+  --tw-text-opacity: 1;
+  color: rgb(240 187 51 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .text-yellow-800 {
+  --tw-text-opacity: 1;
+  color: rgb(129 99 22 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .underline {
+  text-decoration-line: underline;
+}
+.react-grid-layout .placeholder-gray-500::-moz-placeholder {
+  --tw-placeholder-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-placeholder-opacity, 1));
+}
+.react-grid-layout .placeholder-gray-500::placeholder {
+  --tw-placeholder-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-placeholder-opacity, 1));
+}
+.react-grid-layout .opacity-0 {
+  opacity: 0;
+}
+.react-grid-layout .opacity-100 {
+  opacity: 1;
+}
+.react-grid-layout .opacity-25 {
+  opacity: 0.25;
+}
+.react-grid-layout .opacity-30 {
+  opacity: 0.3;
+}
+.react-grid-layout .opacity-50 {
+  opacity: 0.5;
+}
+.react-grid-layout .opacity-60 {
+  opacity: 0.6;
+}
+.react-grid-layout .opacity-75 {
+  opacity: 0.75;
+}
+.react-grid-layout .opacity-80 {
+  opacity: 0.8;
+}
+.react-grid-layout .shadow {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color),
+    0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color),
+    0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .shadow-md {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color),
+    0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .shadow-xl {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color),
+    0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .blur-sm {
+  --tw-blur: blur(4px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast)
+    var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate)
+    var(--tw-sepia) var(--tw-drop-shadow);
+}
+.react-grid-layout .filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast)
+    var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate)
+    var(--tw-sepia) var(--tw-drop-shadow);
+}
+.react-grid-layout .transition {
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    text-decoration-color,
+    fill,
+    stroke,
+    opacity,
+    box-shadow,
+    transform,
+    filter,
+    -webkit-backdrop-filter;
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
+    backdrop-filter;
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    text-decoration-color,
+    fill,
+    stroke,
+    opacity,
+    box-shadow,
+    transform,
+    filter,
+    backdrop-filter,
+    -webkit-backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.react-grid-layout .transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.react-grid-layout .transition-colors {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.react-grid-layout .transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.react-grid-layout .transition-shadow {
+  transition-property: box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.react-grid-layout .transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.react-grid-layout .duration-150 {
+  transition-duration: 150ms;
+}
+.react-grid-layout .duration-200 {
+  transition-duration: 200ms;
+}
+.react-grid-layout .duration-300 {
+  transition-duration: 300ms;
+}
+.react-grid-layout .ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.react-grid-layout .ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.react-grid-layout .before\:absolute::before {
+  content: var(--tw-content);
+  position: absolute;
+}
+.react-grid-layout .before\:inset-0::before {
+  content: var(--tw-content);
+  inset: 0px;
+}
+.react-grid-layout .before\:-z-10::before {
+  content: var(--tw-content);
+  z-index: -10;
+}
+.react-grid-layout .before\:bg-gray-100\/90::before {
+  content: var(--tw-content);
+  background-color: rgb(243 244 246 / 0.9);
+}
+.react-grid-layout .before\:bg-gray-50\/90::before {
+  content: var(--tw-content);
+  background-color: rgb(249 250 251 / 0.9);
+}
+.react-grid-layout .before\:backdrop-blur-md::before {
+  content: var(--tw-content);
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness)
+    var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale)
+    var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert)
+    var(--tw-backdrop-opacity) var(--tw-backdrop-saturate)
+    var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness)
+    var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale)
+    var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert)
+    var(--tw-backdrop-opacity) var(--tw-backdrop-saturate)
+    var(--tw-backdrop-sepia);
+}
+.react-grid-layout .after\:absolute::after {
+  content: var(--tw-content);
+  position: absolute;
+}
+.react-grid-layout .after\:bottom-0::after {
+  content: var(--tw-content);
+  bottom: 0px;
+}
+.react-grid-layout .after\:left-12::after {
+  content: var(--tw-content);
+  left: 3rem;
+}
+.react-grid-layout .after\:left-\[2px\]::after {
+  content: var(--tw-content);
+  left: 2px;
+}
+.react-grid-layout .after\:top-0::after {
+  content: var(--tw-content);
+  top: 0px;
+}
+.react-grid-layout .after\:top-\[2px\]::after {
+  content: var(--tw-content);
+  top: 2px;
+}
+.react-grid-layout .after\:h-5::after {
+  content: var(--tw-content);
+  height: 1.25rem;
+}
+.react-grid-layout .after\:w-5::after {
+  content: var(--tw-content);
+  width: 1.25rem;
+}
+.react-grid-layout .after\:w-\[2px\]::after {
+  content: var(--tw-content);
+  width: 2px;
+}
+.react-grid-layout .after\:flex-1::after {
+  content: var(--tw-content);
+  flex: 1 1 0%;
+}
+.react-grid-layout .after\:rounded-full::after {
+  content: var(--tw-content);
+  border-radius: 9999px;
+}
+.react-grid-layout .after\:border::after {
+  content: var(--tw-content);
+  border-width: 1px;
+}
+.react-grid-layout .after\:border-gray-300::after {
+  content: var(--tw-content);
+  --tw-border-opacity: 1;
+  border-color: rgb(191 196 205 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .after\:bg-gray-700::after {
+  content: var(--tw-content);
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .after\:bg-white::after {
+  content: var(--tw-content);
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .after\:transition-all::after {
+  content: var(--tw-content);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.react-grid-layout .after\:content-\[\'\'\]::after {
+  --tw-content: "";
+  content: var(--tw-content);
+}
+.react-grid-layout .first\:rounded-t-lg:first-child {
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+.react-grid-layout .last\:mb-0:last-child {
+  margin-bottom: 0px;
+}
+.react-grid-layout .last\:rounded-b-lg:last-child {
+  border-bottom-right-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+}
+.react-grid-layout .last\:border-0:last-child {
+  border-width: 0px;
+}
+.react-grid-layout .hover\:border-gray-300:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(191 196 205 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .hover\:bg-blue-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-blue-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-gray-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-gray-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-gray-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-gray-800:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-green-300:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(103 226 148 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-green-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(52 189 104 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-green-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(35 159 82 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-mainBg:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(245 247 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-primary-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-100, 230 225 255) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .hover\:bg-primary-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-200, 210 203 255) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .hover\:bg-primary-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-50, 241 238 255) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .hover\:bg-primary-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-600, 117 95 248) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .hover\:bg-primary-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-700, 93 71 222) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .hover\:bg-red-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 232 232 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-red-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 73 73 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:bg-red-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(230 57 57 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .hover\:text-blue-600:hover {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-gray-500:hover {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-gray-600:hover {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-gray-700:hover {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-gray-800:hover {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-gray-900:hover {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-primary-600:hover {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-600, 117 95 248) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-primary-700:hover {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-700, 93 71 222) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-primary-800:hover {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-800, 70 52 177) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-primary-900:hover {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-900, 47 34 124) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-red-500:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 86 86 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-red-700:hover {
+  --tw-text-opacity: 1;
+  color: rgb(230 57 57 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:text-red-800:hover {
+  --tw-text-opacity: 1;
+  color: rgb(197 39 39 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .hover\:no-underline:hover {
+  text-decoration-line: none;
+}
+.react-grid-layout .hover\:opacity-70:hover {
+  opacity: 0.7;
+}
+.react-grid-layout .hover\:shadow-lg:hover {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color),
+    0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .hover\:shadow-md:hover {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color),
+    0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .hover\:shadow-xl:hover {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color),
+    0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout .focus\:border-primary-600:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(
+    var(--primary-600, 117 95 248) / var(--tw-border-opacity, 1)
+  );
+}
+.react-grid-layout .focus\:bg-gray-100:focus {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .focus\:bg-white:focus {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.react-grid-layout .focus\:ring-0:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow, 0 0 #0000);
+}
+.react-grid-layout .focus\:ring-2:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow, 0 0 #0000);
+}
+.react-grid-layout .focus\:ring-blue-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(59 130 246 / var(--tw-ring-opacity, 1));
+}
+.react-grid-layout .focus\:ring-primary-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(
+    var(--primary-500, 132 112 255) / var(--tw-ring-opacity, 1)
+  );
+}
+.react-grid-layout .focus\:ring-primary-600:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(
+    var(--primary-600, 117 95 248) / var(--tw-ring-opacity, 1)
+  );
+}
+.react-grid-layout .focus\:ring-offset-2:focus {
+  --tw-ring-offset-width: 2px;
+}
+.react-grid-layout .disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed;
+}
+.react-grid-layout .disabled\:opacity-50:disabled {
+  opacity: 0.5;
+}
+.react-grid-layout .group:hover .group-hover\:visible {
+  visibility: visible;
+}
+.react-grid-layout .group:hover .group-hover\:text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .group:hover .group-hover\:text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.group:hover .group-hover\:text-gray-800 {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+.peer:checked ~ .peer-checked\:bg-primary-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-600, 117 95 248) / var(--tw-bg-opacity, 1)
+  );
+}
+.peer:checked ~ .peer-checked\:after\:translate-x-full::after {
+  content: var(--tw-content);
+  --tw-translate-x: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.peer:checked ~ .peer-checked\:after\:border-white::after {
+  content: var(--tw-content);
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}
+.peer:focus ~ .peer-focus\:outline-none {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.peer:focus ~ .peer-focus\:ring-4 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0
+    calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+    var(--tw-shadow, 0 0 #0000);
+}
+.peer:focus ~ .peer-focus\:ring-primary-300 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(
+    var(--primary-300, 183 172 255) / var(--tw-ring-opacity, 1)
+  );
+}
+.react-grid-layout .dark\:block:is(.dark *) {
+  display: block;
+}
+.react-grid-layout .dark\:hidden:is(.dark *) {
+  display: none;
+}
+.react-grid-layout .dark\:border-\[\#374151\]:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(55 65 81 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-gray-300:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(191 196 205 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-gray-500:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(107 114 128 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-gray-600:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(75 85 99 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-gray-700:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(55 65 81 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-gray-700\/50:is(.dark *) {
+  border-color: rgb(55 65 81 / 0.5);
+}
+.react-grid-layout .dark\:border-gray-700\/60:is(.dark *) {
+  border-color: rgb(55 65 81 / 0.6);
+}
+.react-grid-layout .dark\:border-gray-800:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(31 41 55 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-gray-900:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(17 24 39 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-green-800:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(21 119 58 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-primary-500\/50:is(.dark *) {
+  border-color: rgb(var(--primary-500, 132 112 255) / 0.5);
+}
+.react-grid-layout .dark\:border-red-800:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(197 39 39 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-slate-700:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(51 65 85 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-b-gray-600:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-bottom-color: rgb(75 85 99 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:border-t-gray-500:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-top-color: rgb(107 114 128 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:bg-\[\#151D2C\]:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(21 29 44 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-\[\#1E2330\]:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 35 48 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-\[\#EEF1FF\]\/90:is(.dark *) {
+  background-color: rgb(238 241 255 / 0.9);
+}
+.react-grid-layout .dark\:bg-blue-700\/30:is(.dark *) {
+  background-color: rgb(29 78 216 / 0.3);
+}
+.react-grid-layout .dark\:bg-blue-900\/10:is(.dark *) {
+  background-color: rgb(30 58 138 / 0.1);
+}
+.react-grid-layout .dark\:bg-blue-900\/30:is(.dark *) {
+  background-color: rgb(30 58 138 / 0.3);
+}
+.react-grid-layout .dark\:bg-blue-900\/50:is(.dark *) {
+  background-color: rgb(30 58 138 / 0.5);
+}
+.react-grid-layout .dark\:bg-emerald-900\/20:is(.dark *) {
+  background-color: rgb(6 78 59 / 0.2);
+}
+.react-grid-layout .dark\:bg-gray-100:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-gray-300:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(191 196 205 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-gray-400:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(156 163 175 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-gray-600:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(75 85 99 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-gray-700:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-gray-700\/60:is(.dark *) {
+  background-color: rgb(55 65 81 / 0.6);
+}
+.react-grid-layout .dark\:bg-gray-800:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-gray-800\/60:is(.dark *) {
+  background-color: rgb(31 41 55 / 0.6);
+}
+.react-grid-layout .dark\:bg-gray-900:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 24 39 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-gray-900\/30:is(.dark *) {
+  background-color: rgb(17 24 39 / 0.3);
+}
+.react-grid-layout .dark\:bg-green-900\/30:is(.dark *) {
+  background-color: rgb(15 84 41 / 0.3);
+}
+.react-grid-layout .dark\:bg-indigo-900\/20:is(.dark *) {
+  background-color: rgb(49 46 129 / 0.2);
+}
+.react-grid-layout .dark\:bg-primary-700\/30:is(.dark *) {
+  background-color: rgb(var(--primary-700, 93 71 222) / 0.3);
+}
+.react-grid-layout .dark\:bg-primary-800\/50:is(.dark *) {
+  background-color: rgb(var(--primary-800, 70 52 177) / 0.5);
+}
+.react-grid-layout .dark\:bg-primary-900\/20:is(.dark *) {
+  background-color: rgb(var(--primary-900, 47 34 124) / 0.2);
+}
+.react-grid-layout .dark\:bg-primary-900\/30:is(.dark *) {
+  background-color: rgb(var(--primary-900, 47 34 124) / 0.3);
+}
+.react-grid-layout .dark\:bg-red-900:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(148 24 24 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-red-900\/30:is(.dark *) {
+  background-color: rgb(148 24 24 / 0.3);
+}
+.react-grid-layout .dark\:bg-rose-900\/20:is(.dark *) {
+  background-color: rgb(136 19 55 / 0.2);
+}
+.react-grid-layout .dark\:bg-slate-700:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 65 85 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-slate-800:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:bg-transparent:is(.dark *) {
+  background-color: transparent;
+}
+.react-grid-layout .dark\:bg-opacity-70:is(.dark *) {
+  --tw-bg-opacity: 0.7;
+}
+.react-grid-layout .dark\:from-primary-500\/\[0\.24\]:is(.dark *) {
+  --tw-gradient-from: rgb(var(--primary-500, 132 112 255) / 0.24)
+    var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.react-grid-layout .dark\:text-blue-300:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(147 197 253 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-blue-400:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(96 165 250 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-gray-100:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(243 244 246 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-gray-200:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(229 231 235 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-gray-300:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(191 196 205 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-gray-400:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-gray-500:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-gray-600:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-gray-800:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-green-400:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(75 211 125 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-green-400\/80:is(.dark *) {
+  color: rgb(75 211 125 / 0.8);
+}
+.react-grid-layout .dark\:text-primary-200:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-200, 210 203 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-primary-300:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-300, 183 172 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-primary-400:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-400, 156 140 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-primary-500:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-500, 132 112 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-red-400:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(255 116 116 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:text-red-400\/80:is(.dark *) {
+  color: rgb(255 116 116 / 0.8);
+}
+.react-grid-layout .dark\:text-white:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:placeholder-gray-400:is(.dark *)::-moz-placeholder {
+  --tw-placeholder-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-placeholder-opacity, 1));
+}
+.react-grid-layout .dark\:placeholder-gray-400:is(.dark *)::placeholder {
+  --tw-placeholder-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-placeholder-opacity, 1));
+}
+.react-grid-layout .dark\:shadow-none:is(.dark *) {
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.react-grid-layout
+  .dark\:placeholder\:text-gray-300:is(.dark *)::-moz-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(191 196 205 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:placeholder\:text-gray-300:is(.dark *)::placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(191 196 205 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:before\:bg-\[\#151D2C\]\/90:is(.dark *)::before {
+  content: var(--tw-content);
+  background-color: rgb(21 29 44 / 0.9);
+}
+.react-grid-layout .dark\:before\:bg-gray-900\/90:is(.dark *)::before {
+  content: var(--tw-content);
+  background-color: rgb(17 24 39 / 0.9);
+}
+.react-grid-layout .dark\:after\:bg-gray-500:is(.dark *)::after {
+  content: var(--tw-content);
+  --tw-bg-opacity: 1;
+  background-color: rgb(107 114 128 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:border-\[\#4B5563\]:hover:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(75 85 99 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:border-gray-600:hover:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(75 85 99 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:bg-blue-900\/30:hover:is(.dark *) {
+  background-color: rgb(30 58 138 / 0.3);
+}
+.react-grid-layout .dark\:hover\:bg-gray-400:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(156 163 175 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:bg-gray-500:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(107 114 128 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:bg-gray-600:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(75 85 99 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:bg-gray-700:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:bg-gray-700\/20:hover:is(.dark *) {
+  background-color: rgb(55 65 81 / 0.2);
+}
+.react-grid-layout .dark\:hover\:bg-gray-700\/50:hover:is(.dark *) {
+  background-color: rgb(55 65 81 / 0.5);
+}
+.react-grid-layout .dark\:hover\:bg-gray-800:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:bg-primary-700:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(
+    var(--primary-700, 93 71 222) / var(--tw-bg-opacity, 1)
+  );
+}
+.react-grid-layout .dark\:hover\:bg-primary-900\/30:hover:is(.dark *) {
+  background-color: rgb(var(--primary-900, 47 34 124) / 0.3);
+}
+.react-grid-layout .dark\:hover\:bg-slate-700:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 65 85 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:bg-white:hover:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-blue-400:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(96 165 250 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-gray-100:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(243 244 246 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-gray-200:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(229 231 235 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-gray-400:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-primary-100:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-100, 230 225 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-primary-400:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(var(--primary-400, 156 140 255) / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-red-100:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(255 209 209 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:hover\:text-white:hover:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.react-grid-layout .dark\:focus\:border-\[\#4B5563\]:focus:is(.dark *) {
+  --tw-border-opacity: 1;
+  border-color: rgb(75 85 99 / var(--tw-border-opacity, 1));
+}
+.react-grid-layout .dark\:focus\:bg-gray-700:focus:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:focus\:bg-gray-800:focus:is(.dark *) {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.react-grid-layout .dark\:focus\:ring-blue-400:focus:is(.dark *) {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(96 165 250 / var(--tw-ring-opacity, 1));
+}
+.react-grid-layout .dark\:focus\:ring-primary-600:focus:is(.dark *) {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(
+    var(--primary-600, 117 95 248) / var(--tw-ring-opacity, 1)
+  );
+}
+.group:hover .dark\:group-hover\:text-gray-400:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.group:hover .dark\:group-hover\:text-white:is(.dark *) {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.peer:focus ~ .dark\:peer-focus\:ring-primary-800:is(.dark *) {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(
+    var(--primary-800, 70 52 177) / var(--tw-ring-opacity, 1)
+  );
+}
+@media not all and (min-width: 1024px) {
+  .react-grid-layout .max-lg\:shadow-sm {
+    --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+      var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+}
+@media (min-width: 640px) {
+  .sm\:col-start-1 {
+    grid-column-start: 1;
+  }
+
+  .sm\:col-start-2 {
+    grid-column-start: 2;
+  }
+
+  .sm\:my-8 {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .sm\:mr-0 {
+    margin-right: 0px;
+  }
+
+  .sm\:mt-0 {
+    margin-top: 0px;
+  }
+
+  .sm\:mt-5 {
+    margin-top: 1.25rem;
+  }
+
+  .sm\:mt-6 {
+    margin-top: 1.5rem;
+  }
+
+  .sm\:block {
+    display: block;
+  }
+
+  .sm\:inline-block {
+    display: inline-block;
+  }
+
+  .sm\:flex {
+    display: flex;
+  }
+
+  .sm\:grid {
+    display: grid;
+  }
+
+  .sm\:hidden {
+    display: none;
+  }
+
+  .sm\:h-screen {
+    height: 100vh;
+  }
+
+  .sm\:w-full {
+    width: 100%;
+  }
+
+  .sm\:max-w-lg {
+    max-width: 32rem;
+  }
+
+  .sm\:grid-flow-row-dense {
+    grid-auto-flow: row dense;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+
+  .sm\:gap-3 {
+    gap: 0.75rem;
+  }
+
+  .sm\:p-0 {
+    padding: 0px;
+  }
+
+  .sm\:p-6 {
+    padding: 1.5rem;
+  }
+
+  .sm\:px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .sm\:align-middle {
+    vertical-align: middle;
+  }
+
+  .sm\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+@media (min-width: 768px) {
+  .md\:static {
+    position: static;
+  }
+
+  .md\:bottom-auto {
+    bottom: auto;
+  }
+
+  .md\:left-auto {
+    left: auto;
+  }
+
+  .md\:top-auto {
+    top: auto;
+  }
+
+  .md\:block {
+    display: block;
+  }
+
+  .md\:flex {
+    display: flex;
+  }
+
+  .md\:hidden {
+    display: none;
+  }
+
+  .md\:w-1\/2 {
+    width: 50%;
+  }
+
+  .md\:w-\[18rem\] {
+    width: 18rem;
+  }
+
+  .md\:w-auto {
+    width: auto;
+  }
+
+  .md\:translate-x-0 {
+    --tw-translate-x: 0px;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+      rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+      scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .md\:px-5 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+@media (min-width: 1024px) {
+  .lg\:ml-0 {
+    margin-left: 0px;
+  }
+
+  .lg\:block {
+    display: block;
+  }
+
+  .lg\:hidden {
+    display: none;
+  }
+
+  .lg\:min-w-20 {
+    min-width: 5rem;
+  }
+
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+
+  .lg\:overflow-y-auto {
+    overflow-y: auto;
+  }
+
+  .lg\:border-b {
+    border-bottom-width: 1px;
+  }
+
+  .lg\:px-1 {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+
+  .lg\:px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .lg\:hover\:bg-gray-200:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+  }
+
+  .dark\:lg\:hover\:bg-gray-800:hover:is(.dark *) {
+    --tw-bg-opacity: 1;
+    background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+  }
+}
+@media (min-width: 1280px) {
+  .xl\:w-\[20rem\] {
+    width: 20rem;
+  }
+
+  .xl\:flex-row {
+    flex-direction: row;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@rofodio/config",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "dependencies": {
+    "@heroui/react": "latest",
+    "@tailwindcss/forms": "latest",
+    "fluid-tailwind": "latest",
+    "tailwindcss": "latest"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./tailwind-config": {
+      "types": "./tailwind-config.d.ts",
+      "default": "./tailwind.config.js"
+    }
+  }
+}

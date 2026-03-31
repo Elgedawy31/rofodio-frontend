@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  adminpanel:
+    image: ${REGISTRY:-localhost}/adminpanel:${TAG:-latest}
+    ports:
+      - "5001:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  host:
+    image: ${REGISTRY:-localhost}/host:${TAG:-latest}
+    ports:
+      - "9000:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  email:
+    image: ${REGISTRY:-localhost}/email:${TAG:-latest}
+    ports:
+      - "5002:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  communication:
+    image: ${REGISTRY:-localhost}/communication:${TAG:-latest}
+    ports:
+      - "5003:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  teamapp:
+    image: ${REGISTRY:-localhost}/teamapp:${TAG:-latest}
+    ports:
+      - "5004:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  crm:
+    image: ${REGISTRY:-localhost}/crm:${TAG:-latest}
+    ports:
+      - "5005:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  messenger:
+    image: ${REGISTRY:-localhost}/messenger:${TAG:-latest}
+    ports:
+      - "5006:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  solaris:
+    image: ${REGISTRY:-localhost}/solaris:${TAG:-latest}
+    ports:
+      - "5007:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  calendar:
+    image: ${REGISTRY:-localhost}/calendar:${TAG:-latest}
+    ports:
+      - "5008:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  projects:
+    image: ${REGISTRY:-localhost}/projects:${TAG:-latest}
+    ports:
+      - "5009:80"
+    deploy:
+      update_config:
+        order: start-first
+
+  vault:
+    image: ${REGISTRY:-localhost}/vault:${TAG:-latest}
+    ports:
+      - "5010:80"
+    deploy:
+      update_config:
+        order: start-first

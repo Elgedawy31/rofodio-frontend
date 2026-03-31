@@ -1,0 +1,1294 @@
+[
+  {
+    "areaCode": "205",
+    "region": "Alabama"
+  },
+  {
+    "areaCode": "251",
+    "region": "Alabama"
+  },
+  {
+    "areaCode": "256",
+    "region": "Alabama"
+  },
+  {
+    "areaCode": "334",
+    "region": "Alabama"
+  },
+  {
+    "areaCode": "938",
+    "region": "Alabama"
+  },
+  {
+    "areaCode": "907",
+    "region": "Alaska"
+  },
+  {
+    "areaCode": "480",
+    "region": "Arizona"
+  },
+  {
+    "areaCode": "520",
+    "region": "Arizona"
+  },
+  {
+    "areaCode": "602",
+    "region": "Arizona"
+  },
+  {
+    "areaCode": "623",
+    "region": "Arizona"
+  },
+  {
+    "areaCode": "928",
+    "region": "Arizona"
+  },
+  {
+    "areaCode": "479",
+    "region": "Arkansas"
+  },
+  {
+    "areaCode": "501",
+    "region": "Arkansas"
+  },
+  {
+    "areaCode": "870",
+    "region": "Arkansas"
+  },
+  {
+    "areaCode": "209",
+    "region": "California"
+  },
+  {
+    "areaCode": "213",
+    "region": "California"
+  },
+  {
+    "areaCode": "279",
+    "region": "California"
+  },
+  {
+    "areaCode": "310",
+    "region": "California"
+  },
+  {
+    "areaCode": "323",
+    "region": "California"
+  },
+  {
+    "areaCode": "408",
+    "region": "California"
+  },
+  {
+    "areaCode": "415",
+    "region": "California"
+  },
+  {
+    "areaCode": "424",
+    "region": "California"
+  },
+  {
+    "areaCode": "442",
+    "region": "California"
+  },
+  {
+    "areaCode": "510",
+    "region": "California"
+  },
+  {
+    "areaCode": "530",
+    "region": "California"
+  },
+  {
+    "areaCode": "559",
+    "region": "California"
+  },
+  {
+    "areaCode": "562",
+    "region": "California"
+  },
+  {
+    "areaCode": "619",
+    "region": "California"
+  },
+  {
+    "areaCode": "626",
+    "region": "California"
+  },
+  {
+    "areaCode": "628",
+    "region": "California"
+  },
+  {
+    "areaCode": "650",
+    "region": "California"
+  },
+  {
+    "areaCode": "657",
+    "region": "California"
+  },
+  {
+    "areaCode": "661",
+    "region": "California"
+  },
+  {
+    "areaCode": "669",
+    "region": "California"
+  },
+  {
+    "areaCode": "707",
+    "region": "California"
+  },
+  {
+    "areaCode": "714",
+    "region": "California"
+  },
+  {
+    "areaCode": "747",
+    "region": "California"
+  },
+  {
+    "areaCode": "760",
+    "region": "California"
+  },
+  {
+    "areaCode": "805",
+    "region": "California"
+  },
+  {
+    "areaCode": "818",
+    "region": "California"
+  },
+  {
+    "areaCode": "831",
+    "region": "California"
+  },
+  {
+    "areaCode": "858",
+    "region": "California"
+  },
+  {
+    "areaCode": "909",
+    "region": "California"
+  },
+  {
+    "areaCode": "916",
+    "region": "California"
+  },
+  {
+    "areaCode": "925",
+    "region": "California"
+  },
+  {
+    "areaCode": "949",
+    "region": "California"
+  },
+  {
+    "areaCode": "951",
+    "region": "California"
+  },
+  {
+    "areaCode": "303",
+    "region": "Colorado"
+  },
+  {
+    "areaCode": "719",
+    "region": "Colorado"
+  },
+  {
+    "areaCode": "720",
+    "region": "Colorado"
+  },
+  {
+    "areaCode": "970",
+    "region": "Colorado"
+  },
+  {
+    "areaCode": "203",
+    "region": "Connecticut"
+  },
+  {
+    "areaCode": "475",
+    "region": "Connecticut"
+  },
+  {
+    "areaCode": "860",
+    "region": "Connecticut"
+  },
+  {
+    "areaCode": "959",
+    "region": "Connecticut"
+  },
+  {
+    "areaCode": "302",
+    "region": "Delaware"
+  },
+  {
+    "areaCode": "202",
+    "region": "District of Columbia"
+  },
+  {
+    "areaCode": "239",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "305",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "321",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "352",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "386",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "407",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "561",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "727",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "754",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "772",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "786",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "813",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "850",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "863",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "904",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "941",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "954",
+    "region": "Florida"
+  },
+  {
+    "areaCode": "229",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "404",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "470",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "478",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "678",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "706",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "762",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "770",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "912",
+    "region": "Georgia"
+  },
+  {
+    "areaCode": "808",
+    "region": "Hawaii"
+  },
+  {
+    "areaCode": "208",
+    "region": "Idaho"
+  },
+  {
+    "areaCode": "986",
+    "region": "Idaho"
+  },
+  {
+    "areaCode": "217",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "224",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "309",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "312",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "331",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "618",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "630",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "708",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "773",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "779",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "815",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "847",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "872",
+    "region": "Illinois"
+  },
+  {
+    "areaCode": "219",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "260",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "317",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "463",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "574",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "765",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "812",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "930",
+    "region": "Indiana"
+  },
+  {
+    "areaCode": "319",
+    "region": "Iowa"
+  },
+  {
+    "areaCode": "515",
+    "region": "Iowa"
+  },
+  {
+    "areaCode": "563",
+    "region": "Iowa"
+  },
+  {
+    "areaCode": "641",
+    "region": "Iowa"
+  },
+  {
+    "areaCode": "712",
+    "region": "Iowa"
+  },
+  {
+    "areaCode": "316",
+    "region": "Kansas"
+  },
+  {
+    "areaCode": "620",
+    "region": "Kansas"
+  },
+  {
+    "areaCode": "785",
+    "region": "Kansas"
+  },
+  {
+    "areaCode": "913",
+    "region": "Kansas"
+  },
+  {
+    "areaCode": "270",
+    "region": "Kentucky"
+  },
+  {
+    "areaCode": "364",
+    "region": "Kentucky"
+  },
+  {
+    "areaCode": "502",
+    "region": "Kentucky"
+  },
+  {
+    "areaCode": "606",
+    "region": "Kentucky"
+  },
+  {
+    "areaCode": "859",
+    "region": "Kentucky"
+  },
+  {
+    "areaCode": "225",
+    "region": "Louisiana"
+  },
+  {
+    "areaCode": "318",
+    "region": "Louisiana"
+  },
+  {
+    "areaCode": "337",
+    "region": "Louisiana"
+  },
+  {
+    "areaCode": "504",
+    "region": "Louisiana"
+  },
+  {
+    "areaCode": "985",
+    "region": "Louisiana"
+  },
+  {
+    "areaCode": "207",
+    "region": "Maine"
+  },
+  {
+    "areaCode": "240",
+    "region": "Maryland"
+  },
+  {
+    "areaCode": "301",
+    "region": "Maryland"
+  },
+  {
+    "areaCode": "410",
+    "region": "Maryland"
+  },
+  {
+    "areaCode": "443",
+    "region": "Maryland"
+  },
+  {
+    "areaCode": "667",
+    "region": "Maryland"
+  },
+  {
+    "areaCode": "339",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "351",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "413",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "508",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "617",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "774",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "781",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "857",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "978",
+    "region": "Massachusetts"
+  },
+  {
+    "areaCode": "231",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "248",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "269",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "313",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "517",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "586",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "616",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "734",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "810",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "906",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "947",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "989",
+    "region": "Michigan"
+  },
+  {
+    "areaCode": "218",
+    "region": "Minnesota"
+  },
+  {
+    "areaCode": "320",
+    "region": "Minnesota"
+  },
+  {
+    "areaCode": "507",
+    "region": "Minnesota"
+  },
+  {
+    "areaCode": "612",
+    "region": "Minnesota"
+  },
+  {
+    "areaCode": "651",
+    "region": "Minnesota"
+  },
+  {
+    "areaCode": "763",
+    "region": "Minnesota"
+  },
+  {
+    "areaCode": "952",
+    "region": "Minnesota"
+  },
+  {
+    "areaCode": "228",
+    "region": "Mississippi"
+  },
+  {
+    "areaCode": "601",
+    "region": "Mississippi"
+  },
+  {
+    "areaCode": "662",
+    "region": "Mississippi"
+  },
+  {
+    "areaCode": "769",
+    "region": "Mississippi"
+  },
+  {
+    "areaCode": "314",
+    "region": "Missouri"
+  },
+  {
+    "areaCode": "417",
+    "region": "Missouri"
+  },
+  {
+    "areaCode": "573",
+    "region": "Missouri"
+  },
+  {
+    "areaCode": "636",
+    "region": "Missouri"
+  },
+  {
+    "areaCode": "660",
+    "region": "Missouri"
+  },
+  {
+    "areaCode": "816",
+    "region": "Missouri"
+  },
+  {
+    "areaCode": "406",
+    "region": "Montana"
+  },
+  {
+    "areaCode": "308",
+    "region": "Nebraska"
+  },
+  {
+    "areaCode": "402",
+    "region": "Nebraska"
+  },
+  {
+    "areaCode": "531",
+    "region": "Nebraska"
+  },
+  {
+    "areaCode": "702",
+    "region": "Nevada"
+  },
+  {
+    "areaCode": "725",
+    "region": "Nevada"
+  },
+  {
+    "areaCode": "775",
+    "region": "Nevada"
+  },
+  {
+    "areaCode": "603",
+    "region": "New Hampshire"
+  },
+  {
+    "areaCode": "201",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "551",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "609",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "640",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "732",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "848",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "856",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "862",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "908",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "973",
+    "region": "New Jersey"
+  },
+  {
+    "areaCode": "505",
+    "region": "New Mexico"
+  },
+  {
+    "areaCode": "575",
+    "region": "New Mexico"
+  },
+  {
+    "areaCode": "212",
+    "region": "New York"
+  },
+  {
+    "areaCode": "315",
+    "region": "New York"
+  },
+  {
+    "areaCode": "332",
+    "region": "New York"
+  },
+  {
+    "areaCode": "347",
+    "region": "New York"
+  },
+  {
+    "areaCode": "516",
+    "region": "New York"
+  },
+  {
+    "areaCode": "518",
+    "region": "New York"
+  },
+  {
+    "areaCode": "585",
+    "region": "New York"
+  },
+  {
+    "areaCode": "607",
+    "region": "New York"
+  },
+  {
+    "areaCode": "631",
+    "region": "New York"
+  },
+  {
+    "areaCode": "646",
+    "region": "New York"
+  },
+  {
+    "areaCode": "680",
+    "region": "New York"
+  },
+  {
+    "areaCode": "716",
+    "region": "New York"
+  },
+  {
+    "areaCode": "718",
+    "region": "New York"
+  },
+  {
+    "areaCode": "845",
+    "region": "New York"
+  },
+  {
+    "areaCode": "914",
+    "region": "New York"
+  },
+  {
+    "areaCode": "917",
+    "region": "New York"
+  },
+  {
+    "areaCode": "929",
+    "region": "New York"
+  },
+  {
+    "areaCode": "934",
+    "region": "New York"
+  },
+  {
+    "areaCode": "252",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "336",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "704",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "743",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "828",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "910",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "919",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "980",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "984",
+    "region": "North Carolina"
+  },
+  {
+    "areaCode": "701",
+    "region": "North Dakota"
+  },
+  {
+    "areaCode": "216",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "220",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "234",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "330",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "380",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "419",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "440",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "513",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "567",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "614",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "740",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "937",
+    "region": "Ohio"
+  },
+  {
+    "areaCode": "405",
+    "region": "Oklahoma"
+  },
+  {
+    "areaCode": "539",
+    "region": "Oklahoma"
+  },
+  {
+    "areaCode": "580",
+    "region": "Oklahoma"
+  },
+  {
+    "areaCode": "918",
+    "region": "Oklahoma"
+  },
+  {
+    "areaCode": "458",
+    "region": "Oregon"
+  },
+  {
+    "areaCode": "503",
+    "region": "Oregon"
+  },
+  {
+    "areaCode": "541",
+    "region": "Oregon"
+  },
+  {
+    "areaCode": "971",
+    "region": "Oregon"
+  },
+  {
+    "areaCode": "215",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "223",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "267",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "272",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "412",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "445",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "484",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "570",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "610",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "717",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "724",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "814",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "878",
+    "region": "Pennsylvania"
+  },
+  {
+    "areaCode": "401",
+    "region": "Rhode Island"
+  },
+  {
+    "areaCode": "803",
+    "region": "South Carolina"
+  },
+  {
+    "areaCode": "843",
+    "region": "South Carolina"
+  },
+  {
+    "areaCode": "854",
+    "region": "South Carolina"
+  },
+  {
+    "areaCode": "864",
+    "region": "South Carolina"
+  },
+  {
+    "areaCode": "605",
+    "region": "South Dakota"
+  },
+  {
+    "areaCode": "423",
+    "region": "Tennessee"
+  },
+  {
+    "areaCode": "615",
+    "region": "Tennessee"
+  },
+  {
+    "areaCode": "629",
+    "region": "Tennessee"
+  },
+  {
+    "areaCode": "731",
+    "region": "Tennessee"
+  },
+  {
+    "areaCode": "865",
+    "region": "Tennessee"
+  },
+  {
+    "areaCode": "901",
+    "region": "Tennessee"
+  },
+  {
+    "areaCode": "931",
+    "region": "Tennessee"
+  },
+  {
+    "areaCode": "210",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "214",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "254",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "281",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "325",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "346",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "361",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "409",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "430",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "432",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "469",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "512",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "682",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "713",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "726",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "737",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "806",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "817",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "830",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "832",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "903",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "915",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "936",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "940",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "956",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "972",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "979",
+    "region": "Texas"
+  },
+  {
+    "areaCode": "385",
+    "region": "Utah"
+  },
+  {
+    "areaCode": "435",
+    "region": "Utah"
+  },
+  {
+    "areaCode": "801",
+    "region": "Utah"
+  },
+  {
+    "areaCode": "802",
+    "region": "Vermont"
+  },
+  {
+    "areaCode": "276",
+    "region": "Virginia"
+  },
+  {
+    "areaCode": "434",
+    "region": "Virginia"
+  },
+  {
+    "areaCode": "540",
+    "region": "Virginia"
+  },
+  {
+    "areaCode": "571",
+    "region": "Virginia"
+  },
+  {
+    "areaCode": "703",
+    "region": "Virginia"
+  },
+  {
+    "areaCode": "757",
+    "region": "Virginia"
+  },
+  {
+    "areaCode": "804",
+    "region": "Virginia"
+  },
+  {
+    "areaCode": "206",
+    "region": "Washington"
+  },
+  {
+    "areaCode": "253",
+    "region": "Washington"
+  },
+  {
+    "areaCode": "360",
+    "region": "Washington"
+  },
+  {
+    "areaCode": "425",
+    "region": "Washington"
+  },
+  {
+    "areaCode": "509",
+    "region": "Washington"
+  },
+  {
+    "areaCode": "564",
+    "region": "Washington"
+  },
+  {
+    "areaCode": "304",
+    "region": "West Virginia"
+  },
+  {
+    "areaCode": "681",
+    "region": "West Virginia"
+  },
+  {
+    "areaCode": "262",
+    "region": "Wisconsin"
+  },
+  {
+    "areaCode": "414",
+    "region": "Wisconsin"
+  },
+  {
+    "areaCode": "534",
+    "region": "Wisconsin"
+  },
+  {
+    "areaCode": "608",
+    "region": "Wisconsin"
+  },
+  {
+    "areaCode": "715",
+    "region": "Wisconsin"
+  },
+  {
+    "areaCode": "920",
+    "region": "Wisconsin"
+  },
+  {
+    "areaCode": "307",
+    "region": "Wyoming"
+  },
+  {
+    "areaCode": "684",
+    "region": "American Samoa"
+  },
+  {
+    "areaCode": "671",
+    "region": "Guam"
+  },
+  {
+    "areaCode": "670",
+    "region": "Northern Mariana Islands"
+  },
+  {
+    "areaCode": "787",
+    "region": "Puerto Rico"
+  },
+  {
+    "areaCode": "939",
+    "region": "Puerto Rico"
+  },
+  {
+    "areaCode": "340",
+    "region": "U.S. Virgin Islands"
+  }
+]

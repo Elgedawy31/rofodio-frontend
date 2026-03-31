@@ -1,0 +1,15 @@
+.rs-calendar-table-cell-selected .rs-calendar-table-cell-content {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+}
+.rs-calendar-table-cell-is-today .rs-calendar-table-cell-content {
+  box-shadow: inset 0 0 0 1px rgb(var(--primary-400, 156 140 255)) !important;
+}
+.rs-calendar-time-dropdown-cell.rs-calendar-time-dropdown-cell-active {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+}
+
+.rs-input-group:focus-within,
+.rs-input-group:not(.rs-input-group-disabled).rs-input-group-focus,
+.rs-input-group:not(.rs-input-group-disabled):hover {
+  border-color: rgb(var(--primary-400, 156 140 255)) !important;
+}

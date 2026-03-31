@@ -1,0 +1,53 @@
+@import "additional-styles/utility-patterns.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  body {
+    background: inherit !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  /* background: #264699; */
+  background: theme("colors.primary.600");
+  /* Scrollbar thumb color */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+  /* Scrollbar thumb color on hover */
+}
+
+.force-h-400 {
+  min-height: 400px !important;
+  max-height: 400px !important;
+}
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+input,
+textarea,
+select {
+  border-radius: 8px !important;
+}

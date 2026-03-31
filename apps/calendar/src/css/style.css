@@ -1,0 +1,211 @@
+/* Additional styles */
+@import "additional-styles/utility-patterns.css";
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--primary-400, 156 140 255));
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--primary-400, 156 140 255));
+}
+
+.notice-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.notice-scrollbar::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 10px;
+}
+
+.notice-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #777;
+  border-radius: 10px;
+}
+
+.file-input-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.file-input-wrapper input[type="file"] {
+  font-size: 100px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* MEETING ROOM STYLES */
+
+.ch-icon {
+  background-color: #1b1c2000 !important;
+}
+
+.ch-icon:hover {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+  border-color: rgb(var(--primary-400, 156 140 255)) !important;
+  border-radius: 12rem !important;
+  outline: none !important;
+}
+
+.ch-control-bar-item-iconButton:hover {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+  border-color: rgb(var(--primary-400, 156 140 255)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ch-control-bar-item-iconButton:focus {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+  border-color: rgb(var(--primary-400, 156 140 255)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ch-control-bar-item-caret:hover {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+  border-color: rgb(var(--primary-400, 156 140 255)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ch-control-bar-item-caret:focus {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+  border-color: rgb(var(--primary-400, 156 140 255)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ch-control-bar-item-caret.isopen {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+  border-color: rgb(var(--primary-400, 156 140 255)) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ch-popover-menu {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+[data-testid="control-bar-item"] {
+  background-color: transparent !important;
+}
+
+.ch-content {
+  padding: 1rem !important;
+}
+
+.ch-content:hover {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+  color: white !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ch-popover-menu {
+    background-color: #9aa2ad7e !important;
+    border: 1px solid #41516781 !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .ch-popover-menu {
+    background-color: #edeef14d !important;
+    border: 1px solid #25314181 !important;
+  }
+}
+
+/* bg-[#bfc4cd]  dark:bg-[#1f2937] */
+
+.email-table,
+.email-table * {
+  box-sizing: content-box !important;
+}
+
+.epr-emoji-category-label {
+  background-color: transparent !important;
+}
+
+/*=========================*/
+
+.react-flow__node {
+  @apply select-none;
+}
+
+.react-flow__handle {
+  @apply w-3 h-3 border-2 border-white;
+}
+
+.react-flow__handle-top {
+  @apply top-0 -translate-y-1/2;
+}
+
+.react-flow__handle-bottom {
+  @apply bottom-0 translate-y-1/2;
+}
+
+/* date picker style */
+.data-\[selected\=true\]\:bg-primary[data-selected="true"] {
+  background-color: rgb(var(--primary-400, 156 140 255)) !important;
+}
+
+.text-primary {
+  color: rgb(var(--primary-400, 156 140 255)) !important;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.email-sidebar-expanded [data-email-sidebar-expanded="true"] {
+  width: 16rem;
+}
+
+.email-sidebar-expanded [data-email-sidebar-label="true"] {
+  opacity: 1;
+}
+
+.email-sidebar-expanded [data-email-sidebar-section="true"] {
+  display: block;
+}
+
+#calendar-main-parent-comp.right-sidebar-open {
+  padding-right: 0;
+}
+
+@media (min-width: 1024px) {
+  #calendar-main-parent-comp.right-sidebar-open {
+    padding-right: 380px;
+  }
+}
+
+#calendar-main-parent-comp.right-sidebar-closed {
+  padding-right: 32px;
+}
+
+input,
+textarea,
+select {
+  border-radius: 8px !important;
+}

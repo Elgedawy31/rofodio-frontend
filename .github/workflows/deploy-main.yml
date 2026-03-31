@@ -1,0 +1,93 @@
+name: pipeline
+on:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  packages: write
+
+jobs:
+  build-and-push-image:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [adminpanel,calendar,communication,crm,email,host,messenger,projects,solaris,teamapp,vault]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GHCR_TOKEN }}
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v3
+        with:
+          registry: https://ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GHCR_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        run: |
+          echo "REPOSITORY_OWNER=$(echo ${{ github.repository_owner }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Build and push ${{ matrix.app }} image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/${{ matrix.app }}/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ env.REPOSITORY_OWNER }}/rofodio/${{ matrix.app }}:latest
+            ghcr.io/${{ env.REPOSITORY_OWNER }}/rofodio/${{ matrix.app }}:${{ github.sha }}
+          build-args: |
+            VITE_API_BASE_URL=${{ vars.VITE_API_BASE_URL }}
+            VITE_API_GIPHY_API_KEY=${{ vars.VITE_API_GIPHY_API_KEY }}
+            VITE_API_OPENAI_API_KEY=${{ vars.VITE_API_OPENAI_API_KEY }}
+            VITE_DOMAIN_NAME=${{ vars.VITE_DOMAIN_NAME }}
+            VITE_GOOGLE_CLIENT_ID=${{ vars.VITE_GOOGLE_CLIENT_ID }}
+            VITE_API_SOCKET_URL=${{ vars.VITE_API_SOCKET_URL }}
+            VITE_EMAIL_REMOTE_URL=${{ vars.VITE_EMAIL_REMOTE_URL }}
+            VITE_COMMUNICATION_REMOTE_URL=${{ vars.VITE_COMMUNICATION_REMOTE_URL }}
+            VITE_TEAMAPP_REMOTE_URL=${{ vars.VITE_TEAMAPP_REMOTE_URL }}
+            VITE_CRM_REMOTE_URL=${{ vars.VITE_CRM_REMOTE_URL }}
+            VITE_MESSENGER_REMOTE_URL=${{ vars.VITE_MESSENGER_REMOTE_URL }}
+            VITE_SOLARIS_REMOTE_URL=${{ vars.VITE_SOLARIS_REMOTE_URL }}
+            VITE_CALENDAR_REMOTE_URL=${{ vars.VITE_CALENDAR_REMOTE_URL }}
+            VITE_PROJECTS_REMOTE_URL=${{ vars.VITE_PROJECTS_REMOTE_URL }}
+            VITE_VAULT_REMOTE_URL=${{ vars.VITE_VAULT_REMOTE_URL }}
+            VITE_ADMINPANEL_REMOTE_URL=${{ vars.VITE_ADMINPANEL_REMOTE_URL }}
+            VITE_HOST_REMOTE_URL=${{ vars.VITE_HOST_REMOTE_URL }}
+            VITE_ROFODIO=${{ vars.VITE_ROFODIO }}
+            VITE_BASE_${{ matrix.app }}=/_/${{ matrix.app }}
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs:
+      - build-and-push-image
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.GHCR_TOKEN }}
+
+    - name: Extract metadata
+      id: meta
+      run: |
+        echo "REPOSITORY_OWNER=$(echo ${{ github.repository_owner }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+    - name: Create env file
+      run: |
+        echo "GIT_COMMIT_HASH=${{ github.sha }}" >> ./envfile
+        echo "REGISTRY=ghcr.io/${{ env.REPOSITORY_OWNER }}/rofodio" >> ./envfile
+        echo "TAG=${{ github.sha }}" >> ./envfile
+
+    - name: Docker Stack Deploy
+      uses: cssnr/stack-deploy-action@v1
+      with:
+        name: rofodio
+        file: docker-stack.yml
+        host: ${{ secrets.DEPLOY_HOST }}
+        user: ${{ secrets.DEPLOY_USER }}
+        ssh_key: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+        env_file: ./envfile

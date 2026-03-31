@@ -1,0 +1,12 @@
+import React from 'react'
+
+const LoadingSpinner = ({ notScreenSize }: { notScreenSize?: boolean }) => {
+    return (
+        <div className={`flex items-center justify-center ${notScreenSize ? 'min-h-40' : 'min-h-screen bg-transparent'} `}>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500">
+            </div>
+        </div>
+    );
+};
+
+export default LoadingSpinner;

@@ -1,0 +1,48 @@
+@import "@xyflow/react/dist/style.css";
+
+.react-flow__node {
+  @apply shadow-none;
+}
+
+.react-flow__handle {
+  @apply transition-colors;
+}
+
+.react-flow__handle:hover {
+  /* @apply bg-primary-500; */
+}
+
+.react-flow__edge {
+  @apply transition-colors;
+}
+
+.react-flow__edge.selected {
+  /* @apply stroke-primary; */
+}
+
+.react-flow__controls {
+  @apply shadow-none;
+}
+
+.react-flow__controls button {
+  @apply bg-content1 border-divider hover:bg-content2;
+}
+
+.react-flow__minimap {
+  @apply bg-content1 shadow-md;
+}
+
+.react-flow__minimap-node {
+  @apply dark:!fill-gray-700 !fill-slate-300;
+}
+.react-flow__controls-button {
+  @apply dark:!bg-slate-900;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__minimap {
+  @apply dark:bg-blue-500 rounded-none;
+}

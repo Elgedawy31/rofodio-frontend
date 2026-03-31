@@ -1,0 +1,199 @@
+services:
+  adminpanel:
+    build:
+      context: .
+      dockerfile: apps/adminpanel/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+    ports:
+      - "5001:80"
+    restart: unless-stopped
+
+  host:
+    build:
+      context: .
+      dockerfile: apps/host/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+
+        - VITE_EMAIL_REMOTE_URL=${VITE_EMAIL_REMOTE_URL}
+        - VITE_COMMUNICATION_REMOTE_URL=${VITE_COMMUNICATION_REMOTE_URL}
+        - VITE_TEAMAPP_REMOTE_URL=${VITE_TEAMAPP_REMOTE_URL}
+        - VITE_VAULT_REMOTE_URL=${VITE_VAULT_REMOTE_URL}
+        - VITE_CRM_REMOTE_URL=${VITE_CRM_REMOTE_URL}
+        - VITE_MESSENGER_REMOTE_URL=${VITE_MESSENGER_REMOTE_URL}
+        - VITE_SOLARIS_REMOTE_URL=${VITE_SOLARIS_REMOTE_URL}
+        - VITE_CALENDAR_REMOTE_URL=${VITE_CALENDAR_REMOTE_URL}
+        - VITE_PROJECTS_REMOTE_URL=${VITE_PROJECTS_REMOTE_URL}
+    ports:
+      - "9000:80"
+    restart: unless-stopped
+
+  teamapp:
+    build:
+      context: .
+      dockerfile: apps/teamapp/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_teamapp}
+    ports:
+      - "5004:80"
+    restart: unless-stopped
+
+  calendar:
+    build:
+      context: .
+      dockerfile: apps/calendar/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_calendar}
+    ports:
+      - "5008:80"
+    restart: unless-stopped
+
+  communication:
+    build:
+      context: .
+      dockerfile: apps/communication/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_communication}
+    ports:
+      - "5003:80"
+    restart: unless-stopped
+
+  crm:
+    build:
+      context: .
+      dockerfile: apps/crm/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_crm}
+    ports:
+      - "5005:80"
+    restart: unless-stopped
+
+  solaris:
+    build:
+      context: .
+      dockerfile: apps/solaris/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_solaris}
+    ports:
+      - "5007:80"
+    restart: unless-stopped
+
+  email:
+    build:
+      context: .
+      dockerfile: apps/email/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_email}
+    ports:
+      - "5002:80"
+    restart: unless-stopped
+
+  projects:
+    build:
+      context: .
+      dockerfile: apps/projects/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_projects}
+    ports:
+      - "5009:80"
+    restart: unless-stopped
+
+  messenger:
+    build:
+      context: .
+      dockerfile: apps/messenger/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_messenger}
+    ports:
+      - "5006:80"
+    restart: unless-stopped
+
+  vault:
+    build:
+      context: .
+      dockerfile: apps/vault/Dockerfile
+      args:
+        - NODE_ENV=production
+        - VITE_HOST_REMOTE_URL=${VITE_HOST_REMOTE_URL}
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+        - VITE_API_GIPHY_API_KEY=${VITE_API_GIPHY_API_KEY}
+        - VITE_API_OPENAI_API_KEY=${VITE_API_OPENAI_API_KEY}
+        - VITE_DOMAIN_NAME=${VITE_DOMAIN_NAME}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
+        - VITE_API_SOCKET_URL=${VITE_API_SOCKET_URL}
+        - VITE_BASE=${VITE_BASE_vault}
+    ports:
+      - "5010:80"
+    restart: unless-stopped
